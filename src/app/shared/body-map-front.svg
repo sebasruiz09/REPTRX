@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 4 344 660" role="img"
+     aria-label="Mapa muscular REPTRX · Frente"
+     stroke="#68737e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#171b20" stroke="#9aa4ae" stroke-width="2.4" d="M160 15 C184 15 193 32 191 57 L190 71 Q196 74 190 89 L182 99 L182 110 Q205 120 218 134 C251 133 265 154 264 182 L261 199 Q273 215 272 245 Q287 256 286 278 L295 324 Q297 330 303 334 L318 347 Q321 352 316 354 L309 351 L321 367 Q324 373 319 374 L307 364 L316 381 Q317 387 312 387 L301 372 L306 388 Q306 393 301 391 L292 377 L294 387 Q292 392 288 389 Q279 378 277 358 L273 342 Q259 324 251 312 Q234 290 232 259 Q222 255 217 242 Q205 259 205 282 L212 314 Q229 348 232 390 Q234 425 224 454 L218 476 Q218 487 223 500 Q232 523 225 554 L219 596 L219 608 Q226 624 238 639 Q242 647 229 650 L207 653 Q195 651 196 637 L197 608 Q192 580 184 556 Q174 532 184 499 L187 481 Q184 469 182 454 Q171 422 165 385 L160 365 L155 385 Q149 422 138 454 Q136 469 133 481 L136 499 Q146 532 136 556 Q128 580 123 608 L124 637 Q125 651 113 653 L91 650 Q78 647 82 639 Q94 624 101 608 L101 596 L95 554 Q88 523 97 500 Q102 487 102 476 L96 454 Q86 425 88 390 Q91 348 108 314 L115 282 Q115 259 103 242 Q98 255 88 259 Q86 290 69 312 Q61 324 47 342 L43 358 Q41 378 32 389 Q28 392 26 387 L28 377 L19 391 Q14 393 14 388 L19 372 L8 387 Q3 387 4 381 L13 364 L1 374 Q-4 373 -1 367 L11 351 L4 354 Q-1 352 2 347 L17 334 Q23 330 25 324 L34 278 Q33 256 48 245 Q47 215 59 199 L56 182 C55 154 69 133 102 134 Q115 120 138 110 L138 99 L130 89 Q124 74 130 71 L129 57 C127 32 136 15 160 15 Z"/>
+  <g fill="#22282e" stroke="#4c565f" aria-hidden="true">
+    <path data-side="right" d="M139 109 Q145 115 157 119 L157 151 Q150 142 138 139 Z"/>
+<path data-side="left" transform="translate(320 0) scale(-1 1)" d="M139 109 Q145 115 157 119 L157 151 Q150 142 138 139 Z"/>
+    <path data-side="right" d="M23 336 Q31 346 44 343 M15 351 Q26 353 36 345 M101 607 Q109 612 123 607" fill="none"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M23 336 Q31 346 44 343 M15 351 Q26 353 36 345 M101 607 Q109 612 123 607" fill="none"/>
+  </g>
+  <g data-muscle="hombros" data-color="#60a5fa" data-measure="hombro" fill="#2b3138" style="fill:var(--reptrx-hombros, #2b3138)">
+    <title>Deltoides anteriores</title>
+    <path data-side="right" d="M99 139 C72 140 60 157 61 181 L64 197 Q80 185 99 192 Q103 171 121 143 Q112 138 99 139 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M99 139 C72 140 60 157 61 181 L64 197 Q80 185 99 192 Q103 171 121 143 Q112 138 99 139 Z"/>
+  </g>
+  <g data-muscle="pecho" data-color="#c8fb35" data-measure="pecho" fill="#2b3138" style="fill:var(--reptrx-pecho, #2b3138)">
+    <title>Pectorales</title>
+    <path data-side="right" d="M121 142 Q145 144 156 160 L157 198 Q137 198 122 216 Q109 212 99 198 Q97 184 106 168 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M121 142 Q145 144 156 160 L157 198 Q137 198 122 216 Q109 212 99 198 Q97 184 106 168 Z"/>
+  </g>
+  <g data-muscle="biceps" data-color="#a78bfa" data-measure="brazo" fill="#2b3138" style="fill:var(--reptrx-biceps, #2b3138)">
+    <title>Bíceps</title>
+    <path data-side="right" d="M97 198 C82 189 67 198 60 212 C53 224 52 240 55 248 Q65 258 80 255 Q94 248 100 228 Q105 211 97 198 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M97 198 C82 189 67 198 60 212 C53 224 52 240 55 248 Q65 258 80 255 Q94 248 100 228 Q105 211 97 198 Z"/>
+  </g>
+  <g data-muscle="antebrazos" data-color="#2dd4bf" data-measure="antebrazo" fill="#2b3138" style="fill:var(--reptrx-antebrazos, #2b3138)">
+    <title>Antebrazos</title>
+    <path data-side="right" d="M87 259 Q81 280 70 295 Q59 311 47 336 L32 330 Q39 300 41 277 Q42 257 54 248 Q66 259 87 259 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M87 259 Q81 280 70 295 Q59 311 47 336 L32 330 Q39 300 41 277 Q42 257 54 248 Q66 259 87 259 Z"/>
+    <path data-side="right" d="M54 259 Q52 291 37 322 Q52 295 67 264" fill="none"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M54 259 Q52 291 37 322 Q52 295 67 264" fill="none"/>
+  </g>
+  <g data-muscle="oblicuos" data-color="#fbbf24" data-measure="abdomen" fill="#2b3138" style="fill:var(--reptrx-oblicuos, #2b3138)">
+    <title>Oblicuos</title>
+    <path data-side="right" d="M103 221 Q112 223 122 225 L125 265 Q126 293 143 331 Q129 321 113 312 L118 282 Q118 254 103 235 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M103 221 Q112 223 122 225 L125 265 Q126 293 143 331 Q129 321 113 312 L118 282 Q118 254 103 235 Z"/>
+  </g>
+  <g data-muscle="abdomen" data-color="#fbbf24" data-measure="abdomen" fill="#2b3138" style="fill:var(--reptrx-abdomen, #2b3138)">
+    <title>Abdominales</title>
+    <path data-side="right" d="M157 204 Q140 205 126 220 L127 236 Q140 229 157 230 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M157 204 Q140 205 126 220 L127 236 Q140 229 157 230 Z"/>
+    <path data-side="right" d="M157 235 Q140 234 128 241 L129 255 Q143 250 157 251 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M157 235 Q140 234 128 241 L129 255 Q143 250 157 251 Z"/>
+    <path data-side="right" d="M157 256 Q144 255 130 260 L133 278 Q145 282 157 273 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M157 256 Q144 255 130 260 L133 278 Q145 282 157 273 Z"/>
+    <path data-side="right" d="M157 279 Q147 285 134 284 Q142 318 157 351 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M157 279 Q147 285 134 284 Q142 318 157 351 Z"/>
+  </g>
+  <g data-muscle="cuadriceps" data-color="#fb923c" data-measure="pierna" fill="#2b3138" style="fill:var(--reptrx-cuadriceps, #2b3138)">
+    <title>Cuádriceps</title>
+    <path data-side="right" d="M111 319 Q95 355 93 389 Q91 426 103 456 Q108 449 115 434 Q101 382 111 319 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M111 319 Q95 355 93 389 Q91 426 103 456 Q108 449 115 434 Q101 382 111 319 Z"/>
+    <path data-side="right" d="M116 324 Q105 368 112 403 Q115 420 120 435 Q130 418 141 390 Q136 352 116 324 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M116 324 Q105 368 112 403 Q115 420 120 435 Q130 418 141 390 Q136 352 116 324 Z"/>
+    <path data-side="right" d="M143 397 Q132 423 122 439 Q113 458 119 475 Q132 467 138 446 Q145 424 143 397 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M143 397 Q132 423 122 439 Q113 458 119 475 Q132 467 138 446 Q145 424 143 397 Z"/>
+  </g>
+  <g data-muscle="pantorrillas" data-color="#6ee7b7" data-measure="pantorrilla" fill="#2b3138" style="fill:var(--reptrx-pantorrillas, #2b3138)">
+    <title>Pantorrillas</title>
+    <path data-side="right" d="M105 486 Q94 510 98 538 L105 590 L111 586 Q111 562 109 539 Q107 511 111 494 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M105 486 Q94 510 98 538 L105 590 L111 586 Q111 562 109 539 Q107 511 111 494 Z"/>
+    <path data-side="right" d="M129 488 Q118 500 116 519 Q114 541 118 560 L118 580 Q124 552 132 539 Q139 520 129 488 Z"/>
+    <path data-side="left" transform="translate(320 0) scale(-1 1)" d="M129 488 Q118 500 116 519 Q114 541 118 560 L118 580 Q124 552 132 539 Q139 520 129 488 Z"/>
+  </g>
+</svg>

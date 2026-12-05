@@ -1,0 +1,122 @@
+[
+  {
+    "id": "batman",
+    "nombre": "Batman",
+    "imagen": "01-batman.png",
+    "frases": [
+      "La disciplina se entrena cuando nadie está mirando.",
+      "La noche es larga. Aprovecha una hora.",
+      "Haz tu plan. Cumple la primera serie.",
+      "Lo que repites en silencio se nota bajo presión.",
+      "Prepara hoy la fuerza que necesitarás mañana."
+    ]
+  },
+  {
+    "id": "ronnie-coleman",
+    "nombre": "Ronnie Coleman",
+    "imagen": "02-fisicoculturista.png",
+    "frases": [
+      "¡Vamos, campeón! Esa barra lleva rato esperándote.",
+      "El calentamiento acabó. ¡Que empiece la fiesta!",
+      "Agarra firme y haz que esa repetición cuente.",
+      "Una serie dura también se disfruta. ¡Dale con ganas!",
+      "Sonríe, campeón. Te toca la última y es tuya."
+    ]
+  },
+  {
+    "id": "jack-sparrow",
+    "nombre": "Jack Sparrow",
+    "imagen": "03-pirata.png",
+    "frases": [
+      "El tesoro de hoy está al final de la última serie.",
+      "Hasta un capitán empieza con la barra vacía.",
+      "Si el plan hace agua, ajusta el rumbo y sigue remando.",
+      "Anota tus marcas. Todo buen pirata guarda un mapa.",
+      "Cinco repeticiones más y luego hablamos del botín."
+    ]
+  },
+  {
+    "id": "superman",
+    "nombre": "Superman",
+    "imagen": "04-superman.png",
+    "frases": [
+      "Tu fuerza también se mide en las veces que ayudas a alguien a levantarse.",
+      "Cada vez que vuelves a intentarlo, le das una oportunidad a tu futuro.",
+      "Haz lo mejor que puedas con la fuerza que tienes hoy.",
+      "Celebra ese pequeño avance. Tú sabes cuánto trabajo hay detrás.",
+      "Confía en lo que estás construyendo, incluso en los días difíciles."
+    ]
+  },
+  {
+    "id": "darth-vader",
+    "nombre": "Darth Vader",
+    "imagen": "05-darth-vader.png",
+    "frases": [
+      "Tu respiración va primero. La barra se moverá después.",
+      "Domina el descenso. Ahí se revela tu control.",
+      "Registra la carga. La memoria es poco fiable.",
+      "Ya elegiste un objetivo. Actúa en consecuencia.",
+      "Cuando dudes, vuelve a lo básico y ejecútalo con precisión."
+    ]
+  },
+  {
+    "id": "mike-mentzer",
+    "nombre": "Mike Mentzer",
+    "imagen": "06-fisicoculturista-bigote.png",
+    "frases": [
+      "Una serie exigente merece toda tu atención.",
+      "Mide tu progreso con el registro de la sesión anterior.",
+      "Dale al cuerpo tiempo para responder al esfuerzo.",
+      "La intensidad empieza cuando dejas de hacer repeticiones por inercia.",
+      "Entra con un objetivo concreto. Evalúa si lo cumpliste al salir."
+    ]
+  },
+  {
+    "id": "jason-voorhees",
+    "nombre": "Jason Voorhees",
+    "imagen": "07-jason-voorhees.png",
+    "frases": [
+      "En silencio. Otra serie.",
+      "La máscara puesta. La cuenta clara.",
+      "Paso firme. Agarre firme.",
+      "El gimnasio se vacía. Termina tu serie.",
+      "Deja el peso en su sitio. Vuelve mañana."
+    ]
+  },
+  {
+    "id": "baki",
+    "nombre": "Baki",
+    "imagen": "08-luchador-manga.png",
+    "frases": [
+      "Imagina a tu rival. Ahora repite el movimiento más limpio.",
+      "Cada error de técnica te enseña dónde entrenar.",
+      "Controla el temblor. Termina la repetición con calma.",
+      "Tu cuerpo aprende de cada movimiento que haces con intención.",
+      "Entrena como si mañana tuvieras que medirte con tu yo de hoy."
+    ]
+  },
+  {
+    "id": "king-kong",
+    "nombre": "King Kong",
+    "imagen": "09-gorila.png",
+    "frases": [
+      "Agarra fuerte. La cima se gana agarre a agarre.",
+      "Planta los pies y deja que la tierra aguante el resto.",
+      "Ruégale al suelo que se quede quieto. Tú vas a levantar.",
+      "Cada vez que trepas, el miedo se queda un piso abajo.",
+      "El rugido va al final. Primero levanta."
+    ]
+  },
+  {
+    "id": "carmine",
+    "nombre": "Carmine",
+    "imagen": "10-carmine.png",
+    "frases": [
+      "Casco puesto, escuadrón. Hoy toca pierna.",
+      "La misión es simple. Termina lo que anotaste.",
+      "Si tu compañero está en la última serie, cúbrele la espalda.",
+      "Carga revisada. Agarre listo. Vamos al frente.",
+      "Buen trabajo, recluta. Registra la sesión antes de volver a la base."
+    ]
+  }
+]

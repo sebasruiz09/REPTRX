@@ -1,0 +1,56 @@
+# Dependencies
+/node_modules/
+/.pnpm-store/
+
+# Angular / compiled output
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+/.angular/
+
+# REPTRX local runtime data
+/.reptrx/
+/.browser-profile/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/
+.history/*
+
+# Tests and tooling
+/coverage/
+/.nyc_output/
+__screenshots__/
+
+# Miscellaneous
+.sass-cache/
+/connect.lock
+/libpeerconnection.log
+testem.log
+/typings
+*.tsbuildinfo
+
+# System files
+.DS_Store
+Thumbs.db

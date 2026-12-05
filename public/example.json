@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "profiles": [{ "id": "persona-1", "display_name": "Perfil de ejemplo" }],
+  "measurements": [
+    {
+      "id": "medida-ejemplo-1",
+      "profile_id": "persona-1",
+      "measured_at": "2026-11-20",
+      "weight_kg": 75,
+      "waist_cm": 82,
+      "notes": "Ejemplo ficticio: sustituye por tus datos."
+    }
+  ],
+  "workouts": [
+    {
+      "id": "sesion-ejemplo-1",
+      "profile_id": "persona-1",
+      "performed_at": "2026-11-20",
+      "title": "Torso de ejemplo",
+      "sets": [
+        {
+          "exercise_name": "Press de banca",
+          "set_order": 1,
+          "weight_kg": 60,
+          "reps": 8,
+          "rir": 2,
+          "rest_seconds": 120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+@if (hasAccess()) {
+<div class="shell">
+  <aside class="sidebar">
+    <a routerLink="/" class="brand"
+      ><span class="brand-icon">R↗</span> REPTRX<span class="accent">.</span></a
+    >
+    <p class="tagline">Track. Progress. Evolve.</p>
+    <nav aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">◫ Inicio</a>
+      <a routerLink="/measurements" routerLinkActive="active">◎ Medidas</a>
+      <a routerLink="/workouts" routerLinkActive="active">↗ Sesiones</a>
+      <a routerLink="/account" routerLinkActive="active">◎ Cuenta</a>
+    </nav>
+    <div class="sidebar-foot">
+      ● Supabase
+      <p>Tu progreso, a tu ritmo.</p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span class="eyebrow">TU ESPACIO DE PROGRESO</span>
+      <div class="profile-controls">
+        <app-selector
+          id="profile-selector"
+          label="Perfil"
+          [options]="profiles()"
+          [value]="store.profile()?.id ?? ''"
+          (valueChange)="setProfile($event)"
+        />
+      </div>
+    </header>
+    <main>
+      @if (store.error()) {
+        <p role="alert" class="notice">{{ store.error() }}</p>
+      }
+      @if (remote.error()) {
+        <p role="alert" class="notice">{{ remote.error() }}</p>
+      }
+      <div class="mode-notice">
+        ●
+        {{ remote.loading() ? 'SUPABASE · Cargando datos…' : 'SUPABASE · Historial de solo lectura' }}
+      </div>
+      <router-outlet />
+      <footer>REPTRX <span>Track. Progress. Evolve.</span></footer>
+    </main>
+  </div>
+</div>
+} @else {
+  <div class="auth-only-shell">
+    @if (auth.loading() || (auth.user() && remote.loading())) {
+      <section class="card auth-loading"><p class="empty" aria-live="polite">Restaurando tu sesión…</p></section>
+    } @else {
+      <app-account />
+    }
+  </div>
+}

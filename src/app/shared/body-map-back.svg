@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 4 344 660" role="img"
+     aria-label="Mapa muscular REPTRX · Espalda"
+     stroke="#68737e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#171b20" stroke="#9aa4ae" stroke-width="2.4" d="M160 15 C184 15 193 32 191 57 L190 71 Q196 74 190 89 L182 99 L182 110 Q205 120 218 134 C251 133 265 154 264 182 L261 199 Q273 215 272 245 Q287 256 286 278 L295 324 Q297 330 303 334 L318 347 Q321 352 316 354 L309 351 L321 367 Q324 373 319 374 L307 364 L316 381 Q317 387 312 387 L301 372 L306 388 Q306 393 301 391 L292 377 L294 387 Q292 392 288 389 Q279 378 277 358 L273 342 Q259 324 251 312 Q234 290 232 259 Q222 255 217 242 Q205 259 205 282 L212 314 Q229 348 232 390 Q234 425 224 454 L218 476 Q218 487 223 500 Q232 523 225 554 L219 596 L219 608 Q226 624 238 639 Q242 647 229 650 L207 653 Q195 651 196 637 L197 608 Q192 580 184 556 Q174 532 184 499 L187 481 Q184 469 182 454 Q171 422 165 385 L160 365 L155 385 Q149 422 138 454 Q136 469 133 481 L136 499 Q146 532 136 556 Q128 580 123 608 L124 637 Q125 651 113 653 L91 650 Q78 647 82 639 Q94 624 101 608 L101 596 L95 554 Q88 523 97 500 Q102 487 102 476 L96 454 Q86 425 88 390 Q91 348 108 314 L115 282 Q115 259 103 242 Q98 255 88 259 Q86 290 69 312 Q61 324 47 342 L43 358 Q41 378 32 389 Q28 392 26 387 L28 377 L19 391 Q14 393 14 388 L19 372 L8 387 Q3 387 4 381 L13 364 L1 374 Q-4 373 -1 367 L11 351 L4 354 Q-1 352 2 347 L17 334 Q23 330 25 324 L34 278 Q33 256 48 245 Q47 215 59 199 L56 182 C55 154 69 133 102 134 Q115 120 138 110 L138 99 L130 89 Q124 74 130 71 L129 57 C127 32 136 15 160 15 Z"/>
+  <g fill="#22282e" stroke="#4c565f" aria-hidden="true">
+    <path data-side="left" d="M111 566 Q112 561 115 557 Q119 569 119 577 L116 602 L108 602 Z"/>
+<path data-side="right" transform="translate(320 0) scale(-1 1)" d="M111 566 Q112 561 115 557 Q119 569 119 577 L116 602 L108 602 Z"/>
+    <path data-side="left" d="M23 336 Q31 346 44 343 M15 351 Q26 353 36 345 M101 607 Q109 612 123 607" fill="none"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M23 336 Q31 346 44 343 M15 351 Q26 353 36 345 M101 607 Q109 612 123 607" fill="none"/>
+  </g>
+  <g data-muscle="trapecios" data-color="#818cf8" fill="#2b3138" style="fill:var(--reptrx-trapecios, #2b3138)">
+    <title>Trapecios</title>
+    <path data-side="left" d="M140 105 Q146 112 157 115 L157 220 Q145 210 135 192 Q117 159 104 139 Q119 131 140 116 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M140 105 Q146 112 157 115 L157 220 Q145 210 135 192 Q117 159 104 139 Q119 131 140 116 Z"/>
+  </g>
+  <g data-muscle="hombros" data-color="#60a5fa" data-measure="hombro" fill="#2b3138" style="fill:var(--reptrx-hombros, #2b3138)">
+    <title>Deltoides posteriores</title>
+    <path data-side="left" d="M100 139 C76 139 62 157 61 178 Q60 188 64 198 Q74 187 98 194 Q112 192 127 175 Q113 159 100 139 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M100 139 C76 139 62 157 61 178 Q60 188 64 198 Q74 187 98 194 Q112 192 127 175 Q113 159 100 139 Z"/>
+  </g>
+  <g data-muscle="espalda" data-color="#38bdf8" fill="#2b3138" style="fill:var(--reptrx-espalda, #2b3138)">
+    <title>Dorsales</title>
+    <path data-side="left" d="M126 181 Q115 193 100 199 Q108 213 104 235 Q112 244 117 260 Q124 281 148 309 Q142 275 146 223 Q136 200 126 181 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M126 181 Q115 193 100 199 Q108 213 104 235 Q112 244 117 260 Q124 281 148 309 Q142 275 146 223 Q136 200 126 181 Z"/>
+  </g>
+  <g data-muscle="lumbares" data-color="#a3a3fa" fill="#2b3138" style="fill:var(--reptrx-lumbares, #2b3138)">
+    <title>Lumbares</title>
+    <path data-side="left" d="M156 224 Q153 234 151 246 Q149 276 152 306 L158 315 L158 224 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M156 224 Q153 234 151 246 Q149 276 152 306 L158 315 L158 224 Z"/>
+  </g>
+  <g data-muscle="triceps" data-color="#a78bfa" data-measure="brazo" fill="#2b3138" style="fill:var(--reptrx-triceps, #2b3138)">
+    <title>Tríceps</title>
+    <path data-side="left" d="M97 199 Q74 193 62 209 Q51 226 55 248 Q61 258 78 255 Q96 250 100 225 Q104 211 97 199 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M97 199 Q74 193 62 209 Q51 226 55 248 Q61 258 78 255 Q96 250 100 225 Q104 211 97 199 Z"/>
+    <path data-side="left" d="M87 205 Q83 228 66 249" fill="none"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M87 205 Q83 228 66 249" fill="none"/>
+  </g>
+  <g data-muscle="antebrazos" data-color="#2dd4bf" data-measure="antebrazo" fill="#2b3138" style="fill:var(--reptrx-antebrazos, #2b3138)">
+    <title>Antebrazos</title>
+    <path data-side="left" d="M87 260 Q82 285 68 304 Q57 317 47 336 L32 330 Q39 305 41 278 Q42 259 53 249 Q67 261 87 260 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M87 260 Q82 285 68 304 Q57 317 47 336 L32 330 Q39 305 41 278 Q42 259 53 249 Q67 261 87 260 Z"/>
+    <path data-side="left" d="M59 263 Q51 294 39 323 Q57 293 71 265" fill="none"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M59 263 Q51 294 39 323 Q57 293 71 265" fill="none"/>
+  </g>
+  <g data-muscle="gluteos" data-color="#f472b6" data-measure="gluteo" fill="#2b3138" style="fill:var(--reptrx-gluteos, #2b3138)">
+    <title>Glúteos</title>
+    <path data-side="left" d="M148 310 Q130 296 116 307 Q102 327 104 346 Q107 363 126 366 Q144 370 154 356 Q160 342 157 320 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M148 310 Q130 296 116 307 Q102 327 104 346 Q107 363 126 366 Q144 370 154 356 Q160 342 157 320 Z"/>
+  </g>
+  <g data-muscle="isquiotibiales" data-color="#fb923c" data-measure="pierna" fill="#2b3138" style="fill:var(--reptrx-isquiotibiales, #2b3138)">
+    <title>Isquiotibiales</title>
+    <path data-side="left" d="M103 352 Q92 366 93 396 Q92 431 103 456 L111 471 Q117 463 116 453 Q111 409 126 371 Q109 367 103 352 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M103 352 Q92 366 93 396 Q92 431 103 456 L111 471 Q117 463 116 453 Q111 409 126 371 Q109 367 103 352 Z"/>
+    <path data-side="left" d="M131 372 Q116 405 121 447 Q123 459 119 470 Q133 462 140 437 Q147 417 152 367 Q141 375 131 372 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M131 372 Q116 405 121 447 Q123 459 119 470 Q133 462 140 437 Q147 417 152 367 Q141 375 131 372 Z"/>
+  </g>
+  <g data-muscle="pantorrillas" data-color="#6ee7b7" data-measure="pantorrilla" fill="#2b3138" style="fill:var(--reptrx-pantorrillas, #2b3138)">
+    <title>Pantorrillas</title>
+    <path data-side="left" d="M107 482 Q96 501 97 524 Q99 546 109 560 Q114 550 114 529 Q114 503 113 485 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M107 482 Q96 501 97 524 Q99 546 109 560 Q114 550 114 529 Q114 503 113 485 Z"/>
+    <path data-side="left" d="M126 481 Q138 500 138 520 Q135 546 118 570 Q113 563 117 545 Q120 513 117 487 Z"/>
+    <path data-side="right" transform="translate(320 0) scale(-1 1)" d="M126 481 Q138 500 138 520 Q135 546 118 570 Q113 563 117 545 Q120 513 117 487 Z"/>
+  </g>
+</svg>
