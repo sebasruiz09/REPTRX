@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const children = [
   spawn(process.execPath, ['server/http.mjs'], { cwd: root, stdio: 'inherit', windowsHide: true }),
-  spawn(process.execPath, ['node_modules/@angular/cli/bin/ng.js', 'serve', '--host', '127.0.0.1'], {
+  spawn(process.execPath, ['node_modules/@angular/cli/bin/ng.js', 'serve', '--host', '0.0.0.0'], {
     cwd: root,
     stdio: 'inherit',
     windowsHide: true,

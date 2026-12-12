@@ -1,6 +1,7 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Metric, metrics } from '../core/data';
+import { musclesForExercise } from '../core/exercise-muscles';
 import { Store } from '../core/store';
 import { SupabaseData } from '../core/supabase-data';
 import { BodyMap, BodyMapSelection, BodyMapView } from '../shared/body-map';
@@ -16,6 +17,21 @@ const measureToMetric: Record<string, Metric> = {
   pierna: 'thigh_cm',
   pantorrilla: 'calf_cm',
 };
+
+interface MuscleProgressPoint {
+  id: string;
+  date: string;
+  maxLoadKg: number;
+  reps: number;
+  sets: number;
+}
+
+interface MuscleExercise {
+  key: string;
+  label: string;
+}
+
+const exerciseKey = (value: string) => value.trim().toLocaleLowerCase('es');
 
 @Component({
   imports: [BodyMap, Chart, DatePipe, DecimalPipe],
@@ -38,8 +54,12 @@ const measureToMetric: Record<string, Metric> = {
         <h2>Sin tomas registradas</h2>
         <p class="empty">Este perfil todavía no tiene mediciones en Supabase.</p>
         <div class="segmented">
-          <button [class.selected]="mapView() === 'front'" (click)="mapView.set('front')">Frente</button>
-          <button [class.selected]="mapView() === 'back'" (click)="mapView.set('back')">Espalda</button>
+          <button [class.selected]="mapView() === 'front'" (click)="mapView.set('front')">
+            Frente
+          </button>
+          <button [class.selected]="mapView() === 'back'" (click)="mapView.set('back')">
+            Espalda
+          </button>
         </div>
         <app-body-map
           [view]="mapView()"
@@ -50,7 +70,11 @@ const measureToMetric: Record<string, Metric> = {
         />
         @if (bodyStats(); as stats) {
           <article class="body-measure-card" aria-live="polite">
-            <div><span class="eyebrow">{{ stats.label }}</span><strong>{{ bodySelection()?.label }}</strong></div>
+            <div>
+              <span class="eyebrow">{{ stats.label }}</span><strong>{{
+                bodySelection()?.label
+              }}</strong>
+            </div>
             <strong class="unrecorded">Sin registros</strong>
           </article>
         } @else {
@@ -74,8 +98,20 @@ const measureToMetric: Record<string, Metric> = {
         <section class="card body-card interactive-body-card">
           <p class="eyebrow muscle-title">MAPA CORPORAL · MEDIDAS ACTUALES</p>
           <div class="segmented">
-            <button [class.selected]="mapView() === 'front'" [attr.aria-pressed]="mapView() === 'front'" (click)="mapView.set('front')">Frente</button>
-            <button [class.selected]="mapView() === 'back'" [attr.aria-pressed]="mapView() === 'back'" (click)="mapView.set('back')">Espalda</button>
+            <button
+              [class.selected]="mapView() === 'front'"
+              [attr.aria-pressed]="mapView() === 'front'"
+              (click)="mapView.set('front')"
+            >
+              Frente
+            </button>
+            <button
+              [class.selected]="mapView() === 'back'"
+              [attr.aria-pressed]="mapView() === 'back'"
+              (click)="mapView.set('back')"
+            >
+              Espalda
+            </button>
           </div>
 
           <app-body-map
@@ -96,8 +132,12 @@ const measureToMetric: Record<string, Metric> = {
                 <div class="body-measure-value">
                   <strong>{{ stats.value }} <small>cm</small></strong>
                   @if (stats.difference !== undefined) {
-                    <span [class.positive]="stats.difference > 0" [class.negative]="stats.difference < 0">
-                      Mejora desde la primera: {{ stats.difference > 0 ? '+' : '' }}{{ stats.difference | number: '1.0-2' }} cm
+                    <span
+                      [class.positive]="stats.difference > 0"
+                      [class.negative]="stats.difference < 0"
+                    >
+                      Mejora desde la primera: {{ stats.difference > 0 ? '+' : ''
+                      }}{{ stats.difference | number: '1.0-2' }} cm
                     </span>
                   }
                 </div>
@@ -119,7 +159,9 @@ const measureToMetric: Record<string, Metric> = {
                 <button type="button" (click)="selectedMetric.set(item.key)">
                   <span>{{ item.label }}</span>
                   @if (item.value !== undefined) {
-                    <strong>{{ item.value }} <small>{{ item.unit }}</small></strong>
+                    <strong
+                      >{{ item.value }} <small>{{ item.unit }}</small></strong
+                    >
                   } @else {
                     <strong class="unrecorded">Sin registro</strong>
                   }
@@ -133,7 +175,9 @@ const measureToMetric: Record<string, Metric> = {
           <article class="card">
             <div class="card-heading">
               <p class="eyebrow">{{ metric().label }}</p>
-              <span class="pill">{{ selectedTake().measured_at | date: 'dd MMM yyyy' : 'UTC' }}</span>
+              <span class="pill">{{
+                selectedTake().measured_at | date: 'dd MMM yyyy' : 'UTC'
+              }}</span>
             </div>
             <div class="measurement-value">
               @if (selectedValue() !== undefined) {
@@ -145,12 +189,20 @@ const measureToMetric: Record<string, Metric> = {
             <p class="muted">
               @if (values().length > 1) {
                 Variación desde el primer registro:
-                <span class="accent">{{ delta() > 0 ? '+' : '' }}{{ delta() | number: '1.0-2' }} {{ metric().unit }}</span>
+                <span class="accent"
+                  >{{ delta() > 0 ? '+' : '' }}{{ delta() | number: '1.0-2' }}
+                  {{ metric().unit }}</span
+                >
               } @else {
                 No hay suficientes valores registrados para comparar.
               }
             </p>
-            <app-chart [values]="values()" [labels]="chartLabels()" [unit]="metric().unit" [label]="metric().label + ' en ' + metric().unit" />
+            <app-chart
+              [values]="values()"
+              [labels]="chartLabels()"
+              [unit]="metric().unit"
+              [label]="metric().label + ' en ' + metric().unit"
+            />
           </article>
 
           <article class="card history snapshot-card">
@@ -160,14 +212,18 @@ const measureToMetric: Record<string, Metric> = {
                 <button class="snapshot-value" (click)="selectedMetric.set(item.key)">
                   <span>{{ item.label }}</span>
                   @if (selectedTake()[item.key] !== undefined) {
-                    <strong>{{ selectedTake()[item.key] }} <small>{{ item.unit }}</small></strong>
+                    <strong
+                      >{{ selectedTake()[item.key] }} <small>{{ item.unit }}</small></strong
+                    >
                   } @else {
                     <strong class="unrecorded">Sin registro</strong>
                   }
                 </button>
               }
             </div>
-            @if (selectedTake().notes) { <p class="muted take-notes">{{ selectedTake().notes }}</p> }
+            @if (selectedTake().notes) {
+              <p class="muted take-notes">{{ selectedTake().notes }}</p>
+            }
           </article>
 
           <article class="card history">
@@ -175,7 +231,9 @@ const measureToMetric: Record<string, Metric> = {
             @for (row of chartRows(); track row.id) {
               <div class="history-row">
                 <span>{{ row.measured_at | date: 'dd MMM yyyy' : 'UTC' }}</span>
-                <strong>{{ row[selectedMetric()] }} <small>{{ metric().unit }}</small></strong>
+                <strong
+                  >{{ row[selectedMetric()] }} <small>{{ metric().unit }}</small></strong
+                >
               </div>
             } @empty {
               <p class="empty">No hay valores registrados para esta medida.</p>
@@ -183,6 +241,115 @@ const measureToMetric: Record<string, Metric> = {
           </article>
         </div>
       </div>
+    }
+
+    @if (bodySelection(); as selection) {
+      <section class="muscle-progress-dashboard" aria-labelledby="muscle-progress-title">
+        <header class="muscle-progress-heading">
+          <div>
+            <p class="eyebrow">RENDIMIENTO DEL MÚSCULO</p>
+            <h2 id="muscle-progress-title">Progreso de {{ selection.label }}</h2>
+            <p>Resultados de los ejercicios asociados a esta zona en cada sesión.</p>
+          </div>
+          <span class="pill">
+            {{ muscleProgress().length }}
+            {{ muscleProgress().length === 1 ? 'sesión' : 'sesiones' }}
+          </span>
+        </header>
+
+        @if (muscleExercises().length) {
+          <div class="muscle-exercise-toolbar">
+            <div>
+              <label for="muscle-exercise">Ejercicio</label>
+              <p class="muted">Compara un ejercicio específico, serie por serie.</p>
+            </div>
+            <select
+              id="muscle-exercise"
+              [value]="activeExercise().key"
+              (change)="selectExercise($event)"
+            >
+              @for (exercise of muscleExercises(); track exercise.key) {
+                <option [value]="exercise.key">{{ exercise.label }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (muscleProgress().length) {
+          <div class="muscle-progress-stats">
+            <article class="card">
+              <span class="eyebrow">ÚLTIMA CARGA MÁXIMA</span>
+              <strong
+                >{{ latestMuscleProgress()?.maxLoadKg | number: '1.0-1' }} <small>kg</small></strong
+              >
+              <span [class.positive]="loadDelta() > 0" [class.negative]="loadDelta() < 0">
+                {{ loadDelta() > 0 ? '+' : '' }}{{ loadDelta() | number: '1.0-1' }} kg desde la
+                primera sesión
+              </span>
+            </article>
+            <article class="card">
+              <span class="eyebrow">MÁXIMO DE REPS · ÚLTIMA SESIÓN</span>
+              <strong>{{ latestMuscleProgress()?.reps }} <small>reps</small></strong>
+              <span [class.positive]="repsDelta() > 0" [class.negative]="repsDelta() < 0">
+                {{ repsDelta() > 0 ? '+' : '' }}{{ repsDelta() }} desde la primera sesión
+              </span>
+            </article>
+            <article class="card">
+              <span class="eyebrow">SERIES REGISTRADAS</span>
+              <strong>{{ totalMuscleSets() }}</strong>
+              <span>De {{ activeExercise().label }}</span>
+            </article>
+          </div>
+
+          <div class="muscle-chart-grid">
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">FUERZA</p>
+                  <h3>Carga máxima · {{ activeExercise().label }}</h3>
+                </div>
+                <span class="pill">kg</span>
+              </div>
+              <app-chart
+                [values]="muscleLoads()"
+                [labels]="muscleProgressLabels()"
+                unit="kg"
+                [label]="'Carga máxima de ' + activeExercise().label"
+              />
+            </article>
+
+            <article class="card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">MEJOR SERIE</p>
+                  <h3>Máximo de repeticiones en una serie</h3>
+                </div>
+                <span class="pill">reps</span>
+              </div>
+              <app-chart
+                [values]="muscleReps()"
+                [labels]="muscleProgressLabels()"
+                unit="reps"
+                [label]="'Máximo de repeticiones de ' + activeExercise().label"
+              />
+            </article>
+          </div>
+          <p class="muscle-progress-note">
+            Cada punto corresponde a una sesión de {{ activeExercise().label }}. Se usa la carga más
+            alta y el mayor número de repeticiones de una sola serie; las libras se convierten a
+            kilogramos.
+          </p>
+        } @else {
+          <article class="card muscle-progress-empty">
+            <span aria-hidden="true">↗</span>
+            <h3>Aún no hay entrenamiento para {{ selection.label.toLowerCase() }}</h3>
+            <p>
+              Cuando registres ejercicios asociados a esta zona, aquí aparecerán la carga y las
+              repeticiones.
+            </p>
+          </article>
+        }
+      </section>
     }
   `,
 })
@@ -195,13 +362,20 @@ export class Measurements {
   readonly selectedTakeId = signal('');
   readonly mapView = signal<BodyMapView>('front');
   readonly bodySelection = signal<BodyMapSelection | null>(null);
+  readonly selectedExercise = signal('');
   readonly metric = computed(() => metrics.find((item) => item.key === this.selectedMetric())!);
   readonly selectedTake = computed(
-    () => this.store.measurements().find((row) => row.id === this.selectedTakeId()) ?? this.store.measurements()[0],
+    () =>
+      this.store.measurements().find((row) => row.id === this.selectedTakeId()) ??
+      this.store.measurements()[0],
   );
   readonly selectedValue = computed(() => this.selectedTake()?.[this.selectedMetric()]);
   readonly chartRows = computed(() =>
-    this.store.measurements().filter((row) => row[this.selectedMetric()] !== undefined).slice().reverse(),
+    this.store
+      .measurements()
+      .filter((row) => row[this.selectedMetric()] !== undefined)
+      .slice()
+      .reverse(),
   );
   readonly values = computed(() => this.chartRows().map((row) => row[this.selectedMetric()]!));
   readonly chartLabels = computed(() => this.chartRows().map((row) => row.measured_at));
@@ -217,7 +391,8 @@ export class Measurements {
     return {
       label: metricInfo.label,
       value,
-      difference: valid.length > 1 && value !== undefined && first !== undefined ? value - first : undefined,
+      difference:
+        valid.length > 1 && value !== undefined && first !== undefined ? value - first : undefined,
     };
   });
   readonly latestMeasures = computed(() =>
@@ -226,15 +401,84 @@ export class Measurements {
       value: this.store.measurements().find((row) => row[item.key] !== undefined)?.[item.key],
     })),
   );
+  readonly muscleExercises = computed<MuscleExercise[]>(() => {
+    const muscle = this.bodySelection()?.muscle;
+    if (!muscle) return [];
+    const exercises = new Map<string, string>();
+    for (const workout of this.store.workouts()) {
+      for (const set of workout.sets) {
+        if (!musclesForExercise(set.exercise_name).includes(muscle)) continue;
+        const key = exerciseKey(set.exercise_name);
+        if (!exercises.has(key)) exercises.set(key, set.exercise_name);
+      }
+    }
+    return [...exercises]
+      .map(([key, label]) => ({ key, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+  });
+  readonly activeExercise = computed(() => {
+    const exercises = this.muscleExercises();
+    return exercises.find((exercise) => exercise.key === this.selectedExercise()) ?? exercises[0];
+  });
+  readonly muscleProgress = computed<MuscleProgressPoint[]>(() => {
+    const muscle = this.bodySelection()?.muscle;
+    const exercise = this.activeExercise();
+    if (!muscle || !exercise) return [];
+    return this.store
+      .workouts()
+      .flatMap((workout) => {
+        const sets = workout.sets.filter(
+          (set) =>
+            musclesForExercise(set.exercise_name).includes(muscle) &&
+            exerciseKey(set.exercise_name) === exercise.key,
+        );
+        if (!sets.length) return [];
+        const loads = sets.map((set) => {
+          const value = set.load_value ?? set.weight_kg;
+          return set.load_unit === 'lb' ? value * 0.45359237 : value;
+        });
+        return [
+          {
+            id: workout.id,
+            date: workout.performed_at,
+            maxLoadKg: Math.round(Math.max(...loads) * 10) / 10,
+            reps: Math.max(...sets.map((set) => set.reps)),
+            sets: sets.length,
+          },
+        ];
+      })
+      .sort((a, b) => a.date.localeCompare(b.date));
+  });
+  readonly latestMuscleProgress = computed(() => this.muscleProgress().at(-1));
+  readonly muscleProgressLabels = computed(() => this.muscleProgress().map((point) => point.date));
+  readonly muscleLoads = computed(() => this.muscleProgress().map((point) => point.maxLoadKg));
+  readonly muscleReps = computed(() => this.muscleProgress().map((point) => point.reps));
+  readonly loadDelta = computed(() => {
+    const progress = this.muscleProgress();
+    return progress.length > 1 ? progress.at(-1)!.maxLoadKg - progress[0].maxLoadKg : 0;
+  });
+  readonly repsDelta = computed(() => {
+    const progress = this.muscleProgress();
+    return progress.length > 1 ? progress.at(-1)!.reps - progress[0].reps : 0;
+  });
+  readonly totalMuscleSets = computed(() =>
+    this.muscleProgress().reduce((total, point) => total + point.sets, 0),
+  );
 
   selectBodyZone(selection: BodyMapSelection) {
     this.bodySelection.set(selection);
+    this.selectedExercise.set('');
     const metric = measureToMetric[selection.measure];
     if (metric) this.selectedMetric.set(metric);
   }
 
+  selectExercise(event: Event) {
+    this.selectedExercise.set((event.target as HTMLSelectElement).value);
+  }
+
   checkSelection(available: string[]) {
-    if (this.bodySelection() && !available.includes(this.bodySelection()!.muscle)) this.bodySelection.set(null);
+    if (this.bodySelection() && !available.includes(this.bodySelection()!.muscle))
+      this.bodySelection.set(null);
   }
 
   selectTake(event: Event) {

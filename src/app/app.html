@@ -1,54 +1,126 @@
 @if (hasAccess()) {
-<div class="shell">
-  <aside class="sidebar">
-    <a routerLink="/" class="brand"
-      ><span class="brand-icon">R↗</span> REPTRX<span class="accent">.</span></a
-    >
-    <p class="tagline">Track. Progress. Evolve.</p>
-    <nav aria-label="Navegación principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">◫ Inicio</a>
-      <a routerLink="/measurements" routerLinkActive="active">◎ Medidas</a>
-      <a routerLink="/workouts" routerLinkActive="active">↗ Sesiones</a>
-      <a routerLink="/account" routerLinkActive="active">◎ Cuenta</a>
-    </nav>
-    <div class="sidebar-foot">
-      ● Supabase
-      <p>Tu progreso, a tu ritmo.</p>
+  <div class="shell">
+    <aside class="sidebar">
+      <a routerLink="/" class="brand"
+        ><span class="brand-icon">R↗</span> REPTRX<span class="accent">.</span></a
+      >
+      <p class="tagline">Track. Progress. Evolve.</p>
+      <nav aria-label="Navegación principal">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+          >◫ Inicio</a
+        >
+        <a routerLink="/measurements" routerLinkActive="active">◎ Medidas</a>
+        <a routerLink="/workouts" routerLinkActive="active">↗ Sesiones</a>
+        <div class="sidebar-utilities">
+          <button
+            type="button"
+            class="sidebar-utility-toggle"
+            [class.active]="utilitiesMenuOpen()"
+            [attr.aria-expanded]="utilitiesMenuOpen()"
+            (click)="toggleUtilitiesMenu()"
+          >
+            <span aria-hidden="true">⌘</span> Utilidades
+          </button>
+          @if (utilitiesMenuOpen()) {
+            <div class="sidebar-submenu">
+              <button type="button" (click)="openTimer()">
+                <span aria-hidden="true">◷</span> Temporizador
+              </button>
+            </div>
+          }
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        ● Supabase
+        <p>Tu progreso, a tu ritmo.</p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button
+          type="button"
+          class="utilities-trigger"
+          [attr.aria-expanded]="utilitiesOpen()"
+          aria-controls="utilities-drawer"
+          (click)="toggleUtilities()"
+        >
+          <span aria-hidden="true">⌘</span><span class="sr-only">Abrir temporizador</span>
+        </button>
+        <div class="profile-controls">
+          <app-selector
+            id="profile-selector"
+            label="Perfil"
+            [options]="profiles()"
+            [value]="store.profile()?.id ?? ''"
+            (valueChange)="setProfile($event)"
+            (accountRequested)="goToAccount()"
+          />
+        </div>
+      </header>
+
+      @if (utilitiesOpen()) {
+        <button
+          type="button"
+          class="utilities-backdrop"
+          aria-label="Cerrar utilidades"
+          (click)="closeUtilities()"
+        ></button>
+        <aside id="utilities-drawer" class="utilities-drawer" aria-label="Utilidades">
+          <header class="utilities-drawer-heading">
+            <div>
+              <p class="eyebrow">HERRAMIENTAS</p>
+              <h2>Temporizador</h2>
+            </div>
+            <button
+              type="button"
+              class="utilities-close"
+              aria-label="Cerrar utilidades"
+              (click)="closeUtilities()"
+            >
+              ×
+            </button>
+          </header>
+          <app-rest-timer />
+        </aside>
+      }
+      <main>
+        @if (store.error()) {
+          <p role="alert" class="notice">{{ store.error() }}</p>
+        }
+        @if (remote.error()) {
+          <p role="alert" class="notice">{{ remote.error() }}</p>
+        }
+        <div class="mode-notice">
+          ●
+          {{
+            remote.loading() ? 'SUPABASE · Cargando datos…' : 'SUPABASE · Historial de solo lectura'
+          }}
+        </div>
+        <router-outlet />
+        <footer>REPTRX <span>Track. Progress. Evolve.</span></footer>
+      </main>
     </div>
-  </aside>
-  <div class="workspace">
-    <header class="topbar">
-      <span class="eyebrow">TU ESPACIO DE PROGRESO</span>
-      <div class="profile-controls">
-        <app-selector
-          id="profile-selector"
-          label="Perfil"
-          [options]="profiles()"
-          [value]="store.profile()?.id ?? ''"
-          (valueChange)="setProfile($event)"
-        />
-      </div>
-    </header>
-    <main>
-      @if (store.error()) {
-        <p role="alert" class="notice">{{ store.error() }}</p>
-      }
-      @if (remote.error()) {
-        <p role="alert" class="notice">{{ remote.error() }}</p>
-      }
-      <div class="mode-notice">
-        ●
-        {{ remote.loading() ? 'SUPABASE · Cargando datos…' : 'SUPABASE · Historial de solo lectura' }}
-      </div>
-      <router-outlet />
-      <footer>REPTRX <span>Track. Progress. Evolve.</span></footer>
-    </main>
   </div>
-</div>
 } @else {
   <div class="auth-only-shell">
     @if (auth.loading() || (auth.user() && remote.loading())) {
-      <section class="card auth-loading"><p class="empty" aria-live="polite">Restaurando tu sesión…</p></section>
+      <section class="card auth-loading">
+        <div class="auth-loading-brand"><span>R↗</span> REPTRX<b>.</b></div>
+        <div class="auth-loading-visual" aria-hidden="true">
+          <i></i><i></i>
+          <strong>R</strong>
+        </div>
+        <div class="auth-loading-copy" aria-live="polite">
+          <p class="eyebrow">CONECTANDO TU PROGRESO</p>
+          <h1>Preparando tu espacio<span>.</span></h1>
+          <p>Restaurando tu sesión y sincronizando tus entrenamientos.</p>
+        </div>
+        <div class="auth-loading-track" aria-hidden="true"><span></span></div>
+        <div class="auth-loading-status">
+          <span><i></i> Conexión segura</span>
+          <small>Un momento…</small>
+        </div>
+      </section>
     } @else {
       <app-account />
     }

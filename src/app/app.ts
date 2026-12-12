@@ -1,19 +1,22 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from './core/store';
 import { Selector, SelectorOption } from './shared/selector';
 import { SupabaseAuth } from './core/supabase';
 import { SupabaseData } from './core/supabase-data';
 import { Account } from './features/account';
+import { RestTimer } from './shared/rest-timer';
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, Selector, Account],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, Selector, Account, RestTimer],
   templateUrl: './app.html',
 })
 export class App {
   readonly store = inject(Store);
   readonly auth = inject(SupabaseAuth);
   readonly remote = inject(SupabaseData);
+  readonly utilitiesOpen = signal(false);
+  readonly utilitiesMenuOpen = signal(false);
   private readonly router = inject(Router);
   readonly hasAccess = computed(
     () => Boolean(this.auth.user()) && this.store.data().profiles.length > 0,
@@ -49,5 +52,31 @@ export class App {
   }
   setProfile(value: string) {
     void this.remote.selectProfile(value);
+  }
+
+  goToAccount() {
+    void this.router.navigateByUrl('/account');
+  }
+
+  toggleUtilities() {
+    this.utilitiesOpen.update((open) => !open);
+  }
+
+  toggleUtilitiesMenu() {
+    this.utilitiesMenuOpen.update((open) => !open);
+  }
+
+  openTimer() {
+    this.utilitiesMenuOpen.set(false);
+    this.utilitiesOpen.set(true);
+  }
+
+  closeUtilities() {
+    this.utilitiesOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  closeUtilitiesWithEscape() {
+    this.closeUtilities();
   }
 }

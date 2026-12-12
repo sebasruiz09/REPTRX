@@ -51,7 +51,11 @@ export interface SelectorOption {
       </svg>
     </button>
     @if (open()) {
-      <div class="selector-panel" [class.mode-panel]="kind() === 'mode'" [class.align-left]="alignLeft()">
+      <div
+        class="selector-panel"
+        [class.mode-panel]="kind() === 'mode'"
+        [class.align-left]="alignLeft()"
+      >
         <p class="selector-heading">{{ label() }}</p>
         <div
           #list
@@ -86,6 +90,16 @@ export interface SelectorOption {
             </div>
           }
         </div>
+        @if (kind() === 'profile' && current()) {
+          <button type="button" class="selector-account" (click)="openAccount()">
+            <span class="selector-avatar" aria-hidden="true">{{ current()?.badge ?? '·' }}</span>
+            <span class="selector-copy">
+              <small>Perfil seleccionado</small>
+              <strong>Ir a cuenta</strong>
+            </span>
+            <span class="selector-account-arrow" aria-hidden="true">→</span>
+          </button>
+        }
       </div>
     }
   `,
@@ -103,6 +117,7 @@ export class Selector {
   placeholder = input('Sin perfiles');
   kind = input<'profile' | 'mode'>('profile');
   valueChange = output<string>();
+  accountRequested = output<void>();
   open = signal(false);
   active = signal(0);
   alignLeft = signal(false);
@@ -146,6 +161,10 @@ export class Selector {
     const option = this.options()[index];
     if (option) this.valueChange.emit(option.value);
     this.close(true);
+  }
+  openAccount() {
+    this.accountRequested.emit();
+    this.close();
   }
   triggerKey(event: KeyboardEvent) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

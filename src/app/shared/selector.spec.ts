@@ -64,4 +64,18 @@ describe('Selector de perfiles', () => {
     expect(f.nativeElement.querySelector('button').disabled).toBe(true);
     expect(f.nativeElement.textContent).toContain('Sin perfiles');
   });
+  it('ofrece acceso a la cuenta del perfil seleccionado', async () => {
+    const f = await setup();
+    const requested = vi.fn();
+    f.componentInstance.accountRequested.subscribe(requested);
+    f.nativeElement.querySelector('button').click();
+    await f.whenStable();
+
+    const account = f.nativeElement.querySelector('.selector-account') as HTMLButtonElement;
+    expect(account.textContent).toContain('Ir a cuenta');
+    account.click();
+
+    expect(requested).toHaveBeenCalledOnce();
+    expect(f.componentInstance.open()).toBe(false);
+  });
 });

@@ -82,4 +82,50 @@ describe('Flujos críticos con Supabase', () => {
     expect(fixture.componentInstance.selected()).toBe('chest_cm');
     expect(fixture.componentInstance.selectedValue()).toBe(100);
   });
+
+  it('calcula carga y repeticiones del músculo seleccionado', () => {
+    const store = TestBed.inject(Store);
+    store.setSupabaseData({
+      ...remoteData,
+      workouts: [
+        {
+          id: 'workout-1',
+          profile_id: 'sebas',
+          performed_at: '2026-11-01',
+          title: 'Pecho A',
+          sets: [
+            { exercise_name: 'Press banca', set_order: 1, weight_kg: 50, reps: 10 },
+            { exercise_name: 'Press banca', set_order: 2, weight_kg: 55, reps: 8 },
+          ],
+        },
+        {
+          id: 'workout-2',
+          profile_id: 'sebas',
+          performed_at: '2026-11-15',
+          title: 'Pecho B',
+          sets: [
+            { exercise_name: 'Press banca', set_order: 1, weight_kg: 60, reps: 12 },
+            { exercise_name: 'Press de pecho', set_order: 2, weight_kg: 40, reps: 15 },
+          ],
+        },
+      ],
+    });
+    store.profileId.set('sebas');
+    const fixture = TestBed.createComponent(Measurements);
+    fixture.componentInstance.selectBodyZone({
+      muscle: 'pecho',
+      measure: 'pecho',
+      label: 'Pecho',
+      color: '#c8fb35',
+    });
+
+    expect(fixture.componentInstance.muscleLoads()).toEqual([55, 60]);
+    expect(fixture.componentInstance.activeExercise()?.label).toBe('Press banca');
+    expect(fixture.componentInstance.muscleLoads()).toEqual([55, 60]);
+    expect(fixture.componentInstance.muscleReps()).toEqual([10, 12]);
+    expect(fixture.componentInstance.totalMuscleSets()).toBe(3);
+    fixture.componentInstance.selectedExercise.set('press de pecho');
+    expect(fixture.componentInstance.muscleLoads()).toEqual([40]);
+    expect(fixture.componentInstance.muscleReps()).toEqual([15]);
+  });
 });

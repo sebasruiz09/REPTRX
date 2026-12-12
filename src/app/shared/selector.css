@@ -79,8 +79,7 @@
   right: 0;
   top: calc(100% + 10px);
   z-index: 30;
-  width: 270px;
-  max-width: calc(100vw - 36px);
+  width: min(270px, calc(100vw - 36px));
   padding: 7px;
   border: 1px solid #564361;
   border-radius: 17px;
@@ -89,7 +88,7 @@
     0 18px 50px #0009,
     0 1px 0 #ffffff08 inset;
   animation: appear 0.14s ease-out;
-  max-height: min(480px, calc(100vh - 100px));
+  max-height: min(480px, calc(100dvh - 100px));
   overflow-y: auto;
 }
 .selector-panel.align-left {
@@ -137,6 +136,33 @@
   color: #cea8ff;
   margin-left: auto;
 }
+.selector-account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 61px;
+  margin-top: 7px;
+  padding: 9px 10px;
+  border: 1px solid #4d3c5c;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2c2237, #211a29);
+  color: #eee6f8;
+  text-align: left;
+}
+.selector-account:hover {
+  border-color: #8f6ab5;
+  background: #362844;
+}
+.selector-account .selector-avatar {
+  width: 32px;
+  height: 32px;
+}
+.selector-account-arrow {
+  margin-left: auto;
+  color: #c6a5eb;
+  font-size: 19px;
+}
 @keyframes appear {
   from {
     opacity: 0;
@@ -151,6 +177,7 @@
   .selector-trigger {
     gap: 7px;
     padding: 7px 9px;
+    width: 100%;
     max-width: 175px;
     min-height: 53px;
     border-radius: 13px;
@@ -171,8 +198,7 @@
     margin: 0;
   }
   .selector-panel {
-    width: 260px;
-    max-width: calc(100vw - 36px);
+    width: min(260px, calc(100vw - 36px));
   }
 }
 @media (prefers-reduced-motion: reduce) {

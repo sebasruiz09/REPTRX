@@ -31,7 +31,9 @@ interface SessionView {
     </section>
 
     @if (remote.loading()) {
-      <section class="card"><p class="empty" aria-live="polite">Cargando entrenamientos…</p></section>
+      <section class="card">
+        <p class="empty" aria-live="polite">Cargando entrenamientos…</p>
+      </section>
     } @else {
       @for (view of sessions(); track view.session.id) {
         <article class="card history workout-group">
@@ -40,19 +42,28 @@ interface SessionView {
               <p class="eyebrow">RUTINA</p>
               <h2>{{ view.session.title }}</h2>
               <p class="muted">
-                {{ view.exercises.length }} {{ view.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }} ·
+                {{ view.exercises.length }}
+                {{ view.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }} ·
                 {{ view.session.sets.length }} series
               </p>
             </div>
             <div class="routine-actions">
-              <span class="pill">{{ view.session.performed_at | date: 'dd MMM yyyy' : 'UTC' }}</span>
-              <button type="button" [attr.aria-expanded]="mapSession() === view.session.id" (click)="toggleSessionMap(view.session.id)">
+              <span class="pill">{{
+                view.session.performed_at | date: 'dd MMM yyyy' : 'UTC'
+              }}</span>
+              <button
+                type="button"
+                [attr.aria-expanded]="mapSession() === view.session.id"
+                (click)="toggleSessionMap(view.session.id)"
+              >
                 {{ mapSession() === view.session.id ? 'Ocultar mapa' : 'Mapa muscular' }}
               </button>
             </div>
           </header>
 
-          @if (view.session.notes) { <p class="routine-notes">{{ view.session.notes }}</p> }
+          @if (view.session.notes) {
+            <p class="routine-notes">{{ view.session.notes }}</p>
+          }
 
           @if (mapSession() === view.session.id) {
             <section class="workout-muscle-map" aria-label="Músculos trabajados en esta sesión">
@@ -68,8 +79,18 @@ interface SessionView {
                   </p>
                 </div>
                 <div class="segmented workout-map-toggle">
-                  <button [class.selected]="sessionMapView(view.session.id) === 'front'" (click)="setSessionMapView(view.session.id, 'front')">Frente</button>
-                  <button [class.selected]="sessionMapView(view.session.id) === 'back'" (click)="setSessionMapView(view.session.id, 'back')">Espalda</button>
+                  <button
+                    [class.selected]="sessionMapView(view.session.id) === 'front'"
+                    (click)="setSessionMapView(view.session.id, 'front')"
+                  >
+                    Frente
+                  </button>
+                  <button
+                    [class.selected]="sessionMapView(view.session.id) === 'back'"
+                    (click)="setSessionMapView(view.session.id, 'back')"
+                  >
+                    Espalda
+                  </button>
                 </div>
               </div>
               <app-body-map
@@ -88,8 +109,11 @@ interface SessionView {
                   <div>
                     <h3>{{ exercise.name }}</h3>
                     <p class="muted">
-                      {{ exercise.sets.length }} {{ exercise.sets.length === 1 ? 'serie' : 'series' }}
-                      @if (exercise.loads) { · {{ exercise.loads }} }
+                      {{ exercise.sets.length }}
+                      {{ exercise.sets.length === 1 ? 'serie' : 'series' }}
+                      @if (exercise.loads) {
+                        · {{ exercise.loads }}
+                      }
                     </p>
                   </div>
                   <button
@@ -97,7 +121,11 @@ interface SessionView {
                     [attr.aria-expanded]="expanded() === detailKey(view.session.id, exercise.key)"
                     (click)="toggle(detailKey(view.session.id, exercise.key))"
                   >
-                    {{ expanded() === detailKey(view.session.id, exercise.key) ? 'Ocultar detalle' : 'Ver detalle' }}
+                    {{
+                      expanded() === detailKey(view.session.id, exercise.key)
+                        ? 'Ocultar detalle'
+                        : 'Ver detalle'
+                    }}
                   </button>
                 </div>
 
@@ -105,19 +133,40 @@ interface SessionView {
                   <div class="exercise-detail">
                     <div class="table-scroll">
                       <table>
-                        <caption class="sr-only">Series de {{ exercise.name }} en {{ view.session.title }}</caption>
+                        <caption class="sr-only">
+                          Series de
+                          {{
+                            exercise.name
+                          }}
+                          en
+                          {{
+                            view.session.title
+                          }}
+                        </caption>
                         <thead>
-                          <tr><th>Serie</th><th>Carga</th><th>Base</th><th>Reps</th><th>RIR</th><th>Descanso</th><th>Notas</th></tr>
+                          <tr>
+                            <th>Serie</th>
+                            <th>Carga</th>
+                            <th>Base</th>
+                            <th>Reps</th>
+                            <th>RIR</th>
+                            <th>Descanso</th>
+                            <th>Notas</th>
+                          </tr>
                         </thead>
                         <tbody>
                           @for (set of exercise.sets; track set.set_order) {
                             <tr>
                               <td>{{ $index + 1 }}</td>
-                              <td>{{ set.load_value ?? set.weight_kg }} {{ set.load_unit ?? 'kg' }}</td>
+                              <td>
+                                {{ set.load_value ?? set.weight_kg }} {{ set.load_unit ?? 'kg' }}
+                              </td>
                               <td>{{ set.load_base ?? '—' }}</td>
                               <td>{{ set.reps }}</td>
                               <td>{{ set.rir ?? '—' }}</td>
-                              <td>{{ set.rest_seconds !== undefined ? set.rest_seconds + ' s' : '—' }}</td>
+                              <td>
+                                {{ set.rest_seconds !== undefined ? set.rest_seconds + ' s' : '—' }}
+                              </td>
                               <td>{{ set.notes ?? '—' }}</td>
                             </tr>
                           }
@@ -141,7 +190,11 @@ interface SessionView {
                     [attr.aria-expanded]="expanded() === detailKey(view.session.id, 'cardio')"
                     (click)="toggle(detailKey(view.session.id, 'cardio'))"
                   >
-                    {{ expanded() === detailKey(view.session.id, 'cardio') ? 'Ocultar detalle' : 'Ver detalle' }}
+                    {{
+                      expanded() === detailKey(view.session.id, 'cardio')
+                        ? 'Ocultar detalle'
+                        : 'Ver detalle'
+                    }}
                   </button>
                 </div>
                 @if (expanded() === detailKey(view.session.id, 'cardio')) {
@@ -149,11 +202,21 @@ interface SessionView {
                     @for (entry of view.session.cardio_entries; track entry.id) {
                       <p>
                         <strong>{{ entry.activity }}</strong>
-                        @if (entry.duration_seconds !== undefined) { · {{ duration(entry.duration_seconds) }} }
-                        @if (entry.distance !== undefined) { · {{ entry.distance }} {{ entry.distance_unit ?? '' }} }
-                        @if (entry.speed !== undefined) { · {{ entry.speed }} {{ entry.speed_unit ?? '' }} }
-                        @if (entry.incline !== undefined) { · inclinación {{ entry.incline }}% }
-                        @if (entry.notes) { · {{ entry.notes }} }
+                        @if (entry.duration_seconds !== undefined) {
+                          · {{ duration(entry.duration_seconds) }}
+                        }
+                        @if (entry.distance !== undefined) {
+                          · {{ entry.distance }} {{ entry.distance_unit ?? '' }}
+                        }
+                        @if (entry.speed !== undefined) {
+                          · {{ entry.speed }} {{ entry.speed_unit ?? '' }}
+                        }
+                        @if (entry.incline !== undefined) {
+                          · inclinación {{ entry.incline }}%
+                        }
+                        @if (entry.notes) {
+                          · {{ entry.notes }}
+                        }
                       </p>
                     }
                   </div>
@@ -163,7 +226,9 @@ interface SessionView {
           </div>
         </article>
       } @empty {
-        <section class="card"><p class="empty">Este perfil todavía no tiene sesiones registradas.</p></section>
+        <section class="card">
+          <p class="empty">Este perfil todavía no tiene sesiones registradas.</p>
+        </section>
       }
     }
   `,
