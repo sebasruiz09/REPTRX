@@ -11,5 +11,9 @@ export const routes: Routes = [
     path: 'workouts',
     loadComponent: () => import('./features/workouts').then((m) => m.Workouts),
   },
+  {
+    path: 'notes',
+    loadComponent: () => import('./features/notes').then((m) => m.Notes),
+  },
   { path: '**', redirectTo: '' },
 ];

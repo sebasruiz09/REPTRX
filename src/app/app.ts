@@ -71,6 +71,12 @@ export class App {
     this.utilitiesOpen.set(true);
   }
 
+  goToNotes() {
+    this.utilitiesMenuOpen.set(false);
+    this.utilitiesOpen.set(false);
+    void this.router.navigateByUrl('/notes');
+  }
+
   closeUtilities() {
     this.utilitiesOpen.set(false);
   }

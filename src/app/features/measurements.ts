@@ -433,10 +433,14 @@ export class Measurements {
             exerciseKey(set.exercise_name) === exercise.key,
         );
         if (!sets.length) return [];
-        const loads = sets.map((set) => {
-          const value = set.load_value ?? set.weight_kg;
-          return set.load_unit === 'lb' ? value * 0.45359237 : value;
-        });
+        const loads = sets
+          .map((set) => {
+            const value = set.load_value ?? set.weight_kg;
+            if (value === undefined) return undefined;
+            return set.load_unit === 'lb' ? value * 0.45359237 : value;
+          })
+          .filter((value): value is number => value !== undefined);
+        if (!loads.length) return [];
         return [
           {
             id: workout.id,

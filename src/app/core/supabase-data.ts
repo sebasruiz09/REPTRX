@@ -16,7 +16,10 @@ const numberValue = (row: Row, ...keys: string[]) => {
   for (const key of keys) {
     const value = row[key];
     if (typeof value === 'number' && Number.isFinite(value)) return value;
-    if (typeof value === 'string' && value.trim() && Number.isFinite(Number(value))) return Number(value);
+    if (typeof value === 'string' && value.trim()) {
+      const normalized = Number(value.trim().replace(',', '.'));
+      if (Number.isFinite(normalized)) return normalized;
+    }
   }
   return undefined;
 };
@@ -32,17 +35,19 @@ export function mapProfile(row: Row, index = 0): Profile {
 }
 
 export function mapExerciseSet(row: Row): ExerciseSet {
-  const originalLoad = numberValue(row, 'load_value', 'weight', 'weight_value', 'weight_kg') ?? 0;
-  const unit = (textValue(row, 'load_unit', 'weight_unit', 'unit') ?? 'kg').toLowerCase();
+  const originalLoad = numberValue(row, 'weight_value', 'load_value', 'weight', 'weight_kg');
+  const rawUnit = textValue(row, 'weight_unit', 'load_unit', 'unit')?.trim().toLowerCase();
+  const unit = rawUnit === 'kg' || rawUnit === 'lb' ? rawUnit : undefined;
   return {
+    id: textValue(row, 'id', 'record_id'),
     exercise_name: textValue(row, 'exercise_name', 'exercise') ?? 'Ejercicio',
     set_order: numberValue(row, 'set_order', 'order') ?? 0,
     weight_kg: originalLoad,
     load_value: originalLoad,
-    load_unit: unit === 'lb' ? 'lb' : 'kg',
+    load_unit: unit,
     load_base:
-      textValue(row, 'load_base', 'load_basis', 'weight_base', 'base_load') ??
-      numberValue(row, 'load_base', 'load_basis', 'weight_base', 'base_load')?.toString(),
+      textValue(row, 'weight_basis', 'load_base', 'load_basis', 'weight_base', 'base_load') ??
+      numberValue(row, 'weight_basis', 'load_base', 'load_basis', 'weight_base', 'base_load')?.toString(),
     reps: numberValue(row, 'reps', 'repetitions') ?? 0,
     rir: numberValue(row, 'rir'),
     rest_seconds: numberValue(row, 'rest_seconds', 'rest'),
@@ -94,9 +99,12 @@ export class SupabaseData {
     const { data, error } = await client.from('user_profiles').select('*');
     if (error) return this.fail(error.message);
     const profiles = (data as Row[]).map(mapProfile).filter((profile) => profile.id);
+    const preferred = profiles.find((profile) =>
+      profile.display_name.toLocaleLowerCase('es').includes('sebas'),
+    );
     const selected = profiles.some((profile) => profile.id === this.store.profileId())
       ? this.store.profileId()
-      : (profiles[0]?.id ?? '');
+      : (preferred?.id ?? profiles[0]?.id ?? '');
     this.store.setSupabaseData({ version: 1, profiles, workouts: [], measurements: [] });
     this.store.selectProfile(selected);
     if (selected) await this.loadProfile(selected);

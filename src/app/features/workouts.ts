@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ExerciseSet, Workout } from '../core/data';
 import { musclesForExercises } from '../core/exercise-muscles';
 import { Store } from '../core/store';
@@ -19,6 +20,21 @@ interface SessionView {
   muscles: string[];
 }
 
+interface ActiveNote {
+  text: string;
+  exercise: string;
+  series: number;
+}
+
+export function loadBaseLabel(value?: string) {
+  if (!value?.trim()) return 'Total';
+  const normalized = value.trim().toLocaleLowerCase('es').replace(/[_-]+/g, ' ');
+  if (normalized === 'total') return 'Total';
+  if (normalized === 'per side' || normalized === 'por lado') return 'Por lado';
+  if (normalized === 'per dumbbell' || normalized === 'por mancuerna') return 'Por mancuerna';
+  return normalized.charAt(0).toLocaleUpperCase('es') + normalized.slice(1);
+}
+
 @Component({
   imports: [BodyMap, DatePipe],
   template: `
@@ -36,7 +52,12 @@ interface SessionView {
       </section>
     } @else {
       @for (view of sessions(); track view.session.id) {
-        <article class="card history workout-group">
+        <article
+          class="card history workout-group"
+          [id]="sessionElementId(view.session.id)"
+          [class.focused-session]="requestedSessionId === view.session.id"
+          tabindex="-1"
+        >
           <header class="routine-heading">
             <div>
               <p class="eyebrow">RUTINA</p>
@@ -159,15 +180,31 @@ interface SessionView {
                             <tr>
                               <td>{{ $index + 1 }}</td>
                               <td>
-                                {{ set.load_value ?? set.weight_kg }} {{ set.load_unit ?? 'kg' }}
+                                {{ set.load_value ?? set.weight_kg ?? '—' }}
+                                @if (set.load_value !== undefined || set.weight_kg !== undefined) {
+                                  {{ set.load_unit ?? 'kg' }}
+                                }
                               </td>
-                              <td>{{ set.load_base ?? '—' }}</td>
+                              <td>{{ loadBase(set.load_base) }}</td>
                               <td>{{ set.reps }}</td>
                               <td>{{ set.rir ?? '—' }}</td>
                               <td>
                                 {{ set.rest_seconds !== undefined ? set.rest_seconds + ' s' : '—' }}
                               </td>
-                              <td>{{ set.notes ?? '—' }}</td>
+                              <td class="set-note-cell">
+                                @if (set.notes) {
+                                  <button
+                                    type="button"
+                                    class="set-note-button"
+                                    [attr.aria-label]="'Ver nota de ' + exercise.name + ', serie ' + ($index + 1)"
+                                    (click)="openNote(set.notes, exercise.name, $index + 1)"
+                                  >
+                                    Ver nota
+                                  </button>
+                                } @else {
+                                  —
+                                }
+                              </td>
                             </tr>
                           }
                         </tbody>
@@ -231,12 +268,38 @@ interface SessionView {
         </section>
       }
     }
+
+    @if (activeNote(); as note) {
+      <div class="note-modal-overlay" (click)="closeNote()">
+        <section
+          class="note-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="note-modal-title"
+          (click)="$event.stopPropagation()"
+        >
+          <header>
+            <div>
+              <p class="eyebrow">NOTA DE LA SERIE</p>
+              <h2 id="note-modal-title">{{ note.exercise }}</h2>
+              <span class="muted">Serie {{ note.series }}</span>
+            </div>
+            <button type="button" class="note-modal-close" aria-label="Cerrar nota" (click)="closeNote()">×</button>
+          </header>
+          <p class="note-modal-text">{{ note.text }}</p>
+          <button type="button" class="primary note-modal-action" (click)="closeNote()">Cerrar</button>
+        </section>
+      </div>
+    }
   `,
 })
 export class Workouts {
   readonly store = inject(Store);
   readonly remote = inject(SupabaseData);
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  readonly requestedSessionId = this.route?.snapshot.queryParamMap.get('session') ?? null;
   readonly expanded = signal<string | null>(null);
+  readonly activeNote = signal<ActiveNote | null>(null);
   readonly mapSession = signal<string | null>(null);
   readonly mapViews = signal<Record<string, BodyMapView>>({});
   readonly sessions = computed<SessionView[]>(() =>
@@ -251,8 +314,10 @@ export class Workouts {
       const exercises = [...grouped].map(([key, sets]) => {
         const maximums = new Map<string, number>();
         for (const set of sets) {
+          const value = set.load_value ?? set.weight_kg;
+          if (value === undefined) continue;
           const unit = set.load_unit ?? 'kg';
-          maximums.set(unit, Math.max(maximums.get(unit) ?? 0, set.load_value ?? set.weight_kg));
+          maximums.set(unit, Math.max(maximums.get(unit) ?? 0, value));
         }
         return {
           key,
@@ -269,11 +334,37 @@ export class Workouts {
     }),
   );
 
+  constructor() {
+    afterNextRender(() => {
+      if (!this.requestedSessionId) return;
+      const session = document.getElementById(this.sessionElementId(this.requestedSessionId));
+      session?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      session?.focus({ preventScroll: true });
+    });
+  }
+
+  sessionElementId(sessionId: string) {
+    return `workout-session-${sessionId}`;
+  }
+
   detailKey(sessionId: string, exercise: string) {
     return `${sessionId}\u0000${exercise}`;
   }
   toggle(key: string) {
     this.expanded.update((current) => (current === key ? null : key));
+  }
+  loadBase(value?: string) {
+    return loadBaseLabel(value);
+  }
+  openNote(text: string, exercise: string, series: number) {
+    this.activeNote.set({ text, exercise, series });
+  }
+  closeNote() {
+    this.activeNote.set(null);
+  }
+  @HostListener('document:keydown.escape')
+  closeNoteWithEscape() {
+    this.closeNote();
   }
   toggleSessionMap(sessionId: string) {
     this.mapSession.update((current) => (current === sessionId ? null : sessionId));

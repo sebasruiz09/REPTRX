@@ -1,9 +1,11 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Metric, metrics } from '../core/data';
 import { motivationForDate } from '../core/motivation';
 import { Store } from '../core/store';
+import { calculateWeeklyLoad, mondayOfWeek, shiftWeek } from '../core/weekly-load';
+import { BarChart } from '../shared/bar-chart';
 import { Chart } from '../shared/chart';
 import { Selector, SelectorOption } from '../shared/selector';
 
@@ -19,7 +21,7 @@ const monthStart = (date: Date) => new Date(Date.UTC(date.getUTCFullYear(), date
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 @Component({
-  imports: [Chart, RouterLink, DatePipe, Selector],
+  imports: [BarChart, Chart, RouterLink, DatePipe, DecimalPipe, Selector],
   template: `
     <section class="page-heading">
       <div>
@@ -66,6 +68,60 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
       </article>
     </div>
 
+    <section class="card weekly-volume-card" aria-labelledby="weekly-volume-title">
+      <div class="weekly-volume-heading">
+        <div>
+          <p class="eyebrow">CARGA ACUMULADA</p>
+          <h2 id="weekly-volume-title">{{ weekRangeLabel() }}</h2>
+          <p class="muted">Lunes a domingo · cada serie suma su carga · por lado o mancuerna × 2</p>
+        </div>
+        <div class="weekly-volume-navigation">
+          <button type="button" aria-label="Semana anterior" (click)="moveWeek(-1)">←</button>
+          <button
+            type="button"
+            aria-label="Semana siguiente"
+            [disabled]="!canGoNextWeek()"
+            (click)="moveWeek(1)"
+          >→</button>
+        </div>
+      </div>
+      <div class="weekly-volume-content">
+        <div class="weekly-volume-total">
+          <strong>{{ weeklyLoad().volumeKg | number: '1.1-1' }} <small>kg</small></strong>
+          <span>{{ weeklyLoad().volumeLb | number: '1.1-1' }} lb equivalentes</span>
+        </div>
+        <div class="weekly-volume-breakdown">
+          <span><strong>{{ weeklyLoad().sessions }}</strong> sesiones</span>
+          <span><strong>{{ weeklyLoad().validSets }}</strong> series sumadas</span>
+        </div>
+      </div>
+      @if (!weeklyLoad().sets) {
+        <p class="weekly-volume-empty">No hay series registradas en esta semana.</p>
+      }
+      @if (weeklyLoad().excludedSets || weeklyLoad().ambiguousSets || weeklyLoad().duplicateSets) {
+        <p class="weekly-load-review">
+          @if (weeklyLoad().excludedSets) { {{ weeklyLoad().excludedSets }} sin carga válida · }
+          @if (weeklyLoad().ambiguousSets) { {{ weeklyLoad().ambiguousSets }} con base por revisar · }
+          @if (weeklyLoad().duplicateSets) { {{ weeklyLoad().duplicateSets }} duplicadas omitidas }
+        </p>
+      }
+    </section>
+
+    <section class="card weekly-load-chart-card" aria-labelledby="weekly-load-chart-title">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">ÚLTIMAS TRES SEMANAS</p>
+          <h2 id="weekly-load-chart-title">Carga por semana</h2>
+        </div>
+        <span class="pill">kg</span>
+      </div>
+      <app-bar-chart
+        [values]="weeklyTrendValues()"
+        [labels]="weeklyTrendLabels()"
+        label="Carga acumulada de las últimas tres semanas en kilogramos"
+      />
+    </section>
+
     <section class="card">
       <div class="card-heading">
         <h2>Últimas sesiones</h2>
@@ -73,7 +129,13 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
       </div>
       @for (workout of store.workouts().slice(0, 3); track workout.id) {
         <div class="session-row">
-          <span class="session-icon">↗</span>
+          <a
+            class="session-icon"
+            routerLink="/workouts"
+            [queryParams]="{ session: workout.id }"
+            [attr.aria-label]="'Abrir la sesión ' + workout.title"
+            title="Abrir sesión"
+          >↗</a>
           <div>
             <h3>{{ workout.title }}</h3>
             <span class="muted">{{ workout.performed_at | date: 'dd MMM yyyy' : 'UTC' }} · {{ workout.sets.length }} series</span>
@@ -184,6 +246,34 @@ export class Dashboard {
     badge: item.label.slice(0, 2).toLocaleUpperCase('es'),
   }));
   readonly selectedMetric = signal<Metric>('waist_cm');
+  readonly currentWeekStart = mondayOfWeek(new Date());
+  readonly displayedWeekStart = signal(this.currentWeekStart);
+  readonly weeklyLoad = computed(() =>
+    calculateWeeklyLoad(this.store.workouts(), this.displayedWeekStart()),
+  );
+  readonly weeklyTrend = computed(() =>
+    [-2, -1, 0].map((offset) =>
+      calculateWeeklyLoad(this.store.workouts(), shiftWeek(this.displayedWeekStart(), offset)),
+    ),
+  );
+  readonly weeklyTrendValues = computed(() =>
+    this.weeklyTrend().map((week) => week.volumeKg),
+  );
+  readonly weeklyTrendLabels = computed(() =>
+    this.weeklyTrend().map((week) => this.compactWeekLabel(week.start, week.end)),
+  );
+  readonly canGoNextWeek = computed(
+    () => this.displayedWeekStart().getTime() < this.currentWeekStart.getTime(),
+  );
+  readonly weekRangeLabel = computed(() => {
+    const summary = this.weeklyLoad();
+    const format = new Intl.DateTimeFormat('es-CO', {
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+    });
+    return `${format.format(new Date(`${summary.start}T00:00:00Z`))} — ${format.format(new Date(`${summary.end}T00:00:00Z`))}`;
+  });
   readonly currentMonth = monthStart(new Date());
   readonly calendarMonth = signal(this.currentMonth);
   readonly selectedDate = signal(isoDate(new Date()));
@@ -229,6 +319,21 @@ export class Dashboard {
 
   changeMetric(value: string) {
     this.selectedMetric.set(value as Metric);
+  }
+  moveWeek(offset: number) {
+    if (offset > 0 && !this.canGoNextWeek()) return;
+    this.displayedWeekStart.update((start) => shiftWeek(start, offset));
+  }
+  private compactWeekLabel(start: string, end: string) {
+    const startDate = new Date(`${start}T00:00:00Z`);
+    const endDate = new Date(`${end}T00:00:00Z`);
+    const day = new Intl.DateTimeFormat('es-CO', { day: 'numeric', timeZone: 'UTC' });
+    const month = new Intl.DateTimeFormat('es-CO', { month: 'short', timeZone: 'UTC' });
+    const startMonth = month.format(startDate).replace('.', '');
+    const endMonth = month.format(endDate).replace('.', '');
+    return startMonth === endMonth
+      ? `${day.format(startDate)}–${day.format(endDate)} ${endMonth}`
+      : `${day.format(startDate)} ${startMonth} – ${day.format(endDate)} ${endMonth}`;
   }
   previousMonth() {
     if (!this.canGoPrevious()) return;

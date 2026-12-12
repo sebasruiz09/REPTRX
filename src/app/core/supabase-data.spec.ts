@@ -5,16 +5,18 @@ describe('Supabase row mapping', () => {
   it('preserves the original load, unit, base, RIR and rest', () => {
     expect(
       mapExerciseSet({
+        id: 'set-12',
         exercise_name: 'Extensión de cuádriceps',
         set_order: 12,
-        load_value: 120,
-        load_unit: 'lb',
-        load_base: 'total',
+        weight_value: 120,
+        weight_unit: 'lb',
+        weight_basis: 'total',
         reps: 10,
         rir: 1,
         rest_seconds: 90,
       }),
     ).toMatchObject({
+      id: 'set-12',
       exercise_name: 'Extensión de cuádriceps',
       set_order: 12,
       load_value: 120,
@@ -24,6 +26,17 @@ describe('Supabase row mapping', () => {
       rir: 1,
       rest_seconds: 90,
     });
+  });
+
+  it('normalizes decimal commas and keeps missing loads absent', () => {
+    expect(mapExerciseSet({ id: 's1', weight_value: '12,5', weight_unit: 'KG' })).toMatchObject({
+      id: 's1',
+      load_value: 12.5,
+      load_unit: 'kg',
+    });
+    const missing = mapExerciseSet({ id: 's2', exercise_name: 'Dominada', reps: 8 });
+    expect(missing.load_value).toBeUndefined();
+    expect(missing.weight_kg).toBeUndefined();
   });
 
   it('maps cardio duration and accessible profiles', () => {

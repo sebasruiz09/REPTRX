@@ -21,9 +21,11 @@ export type Measurement = {
   notes?: string;
 } & Partial<Record<Metric, number>>;
 export interface ExerciseSet {
+  /** ID único de la fila en exercise_sets; permite evitar duplicados de resincronización. */
+  id?: string;
   exercise_name: string;
   set_order: number;
-  weight_kg: number;
+  weight_kg?: number;
   /** Valor y unidad tal como fueron registrados en Supabase. */
   load_value?: number;
   load_unit?: 'kg' | 'lb';

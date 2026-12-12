@@ -26,6 +26,9 @@
               <button type="button" (click)="openTimer()">
                 <span aria-hidden="true">◷</span> Temporizador
               </button>
+              <button type="button" (click)="goToNotes()">
+                <span aria-hidden="true">✎</span> Notas
+              </button>
             </div>
           }
         </div>
@@ -44,7 +47,7 @@
           aria-controls="utilities-drawer"
           (click)="toggleUtilities()"
         >
-          <span aria-hidden="true">⌘</span><span class="sr-only">Abrir temporizador</span>
+          <span aria-hidden="true">⌘</span><span class="sr-only">Abrir herramientas</span>
         </button>
         <div class="profile-controls">
           <app-selector
@@ -69,7 +72,7 @@
           <header class="utilities-drawer-heading">
             <div>
               <p class="eyebrow">HERRAMIENTAS</p>
-              <h2>Temporizador</h2>
+              <h2>Utilidades</h2>
             </div>
             <button
               type="button"
@@ -80,6 +83,16 @@
               ×
             </button>
           </header>
+          <nav class="utilities-drawer-tools" aria-label="Herramientas disponibles">
+            <button type="button" class="active" (click)="openTimer()">
+              <span aria-hidden="true">◷</span>
+              <span><strong>Temporizador</strong><small>Descanso entre series</small></span>
+            </button>
+            <button type="button" (click)="goToNotes()">
+              <span aria-hidden="true">✎</span>
+              <span><strong>Notas</strong><small>Indicaciones guardadas</small></span>
+            </button>
+          </nav>
           <app-rest-timer />
         </aside>
       }
@@ -90,12 +103,6 @@
         @if (remote.error()) {
           <p role="alert" class="notice">{{ remote.error() }}</p>
         }
-        <div class="mode-notice">
-          ●
-          {{
-            remote.loading() ? 'SUPABASE · Cargando datos…' : 'SUPABASE · Historial de solo lectura'
-          }}
-        </div>
         <router-outlet />
         <footer>REPTRX <span>Track. Progress. Evolve.</span></footer>
       </main>

@@ -50,10 +50,11 @@ export interface ExerciseSet {
   id: string;
   session_id: string;
   exercise_name: string;
+  set_number: number;
   set_order: number;
-  load_value: number;
-  load_unit: 'kg' | 'lb';
-  load_base: string | null;
+  weight_value: number | null;
+  weight_unit: string | null;
+  weight_basis: string | null;
   reps: number;
   rir: number | null;
   /** Descanso después de esta serie, expresado en segundos. */
@@ -118,9 +119,16 @@ export type CreateWorkoutSession = Pick<
 /** Campos que envía el cliente al crear una serie. */
 export type CreateExerciseSet = Pick<
   ExerciseSet,
-  'id' | 'session_id' | 'exercise_name' | 'set_order' | 'load_value' | 'load_unit' | 'reps'
+  | 'id'
+  | 'session_id'
+  | 'exercise_name'
+  | 'set_number'
+  | 'set_order'
+  | 'weight_value'
+  | 'weight_unit'
+  | 'reps'
 > &
-  Partial<Pick<ExerciseSet, 'load_base' | 'rir' | 'rest_seconds' | 'notes'>>;
+  Partial<Pick<ExerciseSet, 'weight_basis' | 'rir' | 'rest_seconds' | 'notes'>>;
 
 /** Campos que envía el cliente al crear un registro de medidas. */
 export type CreateBodyMeasurement = Pick<BodyMeasurement, 'id' | 'profile_id' | 'measured_at'> &

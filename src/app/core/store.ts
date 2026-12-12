@@ -34,7 +34,10 @@ export class Store {
     this.supabase.set(data);
     this.mode.set('supabase');
     if (!data.profiles.some((profile) => profile.id === this.profileId())) {
-      this.selectProfile(data.profiles[0]?.id ?? '');
+      const preferred = data.profiles.find((profile) =>
+        profile.display_name.toLocaleLowerCase('es').includes('sebas'),
+      );
+      this.selectProfile(preferred?.id ?? data.profiles[0]?.id ?? '');
     }
   }
   selectProfile(profileId: string) {
