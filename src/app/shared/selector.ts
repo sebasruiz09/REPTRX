@@ -53,6 +53,8 @@ export interface SelectorOption {
     @if (open()) {
       <div
         class="selector-panel"
+        animate.enter="panel-enter"
+        animate.leave="panel-leave"
         [class.mode-panel]="kind() === 'mode'"
         [class.align-left]="alignLeft()"
       >

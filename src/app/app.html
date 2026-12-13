@@ -22,11 +22,16 @@
             <span aria-hidden="true">⌘</span> Utilidades
           </button>
           @if (utilitiesMenuOpen()) {
-            <div class="sidebar-submenu">
+            <div class="sidebar-submenu" animate.enter="panel-enter" animate.leave="panel-leave">
               <button type="button" (click)="openTimer()">
                 <span aria-hidden="true">◷</span> Temporizador
               </button>
-              <button type="button" (click)="goToNotes()">
+              <button
+                type="button"
+                [disabled]="notesNavigating()"
+                [attr.aria-busy]="notesNavigating()"
+                (click)="goToNotes()"
+              >
                 <span aria-hidden="true">✎</span> Notas
               </button>
             </div>
@@ -65,10 +70,18 @@
         <button
           type="button"
           class="utilities-backdrop"
+          animate.enter="backdrop-enter"
+          animate.leave="backdrop-leave"
           aria-label="Cerrar utilidades"
           (click)="closeUtilities()"
         ></button>
-        <aside id="utilities-drawer" class="utilities-drawer" aria-label="Utilidades">
+        <aside
+          id="utilities-drawer"
+          class="utilities-drawer"
+          aria-label="Utilidades"
+          animate.enter="drawer-enter"
+          animate.leave="drawer-leave"
+        >
           <header class="utilities-drawer-heading">
             <div>
               <p class="eyebrow">HERRAMIENTAS</p>
@@ -88,7 +101,12 @@
               <span aria-hidden="true">◷</span>
               <span><strong>Temporizador</strong><small>Descanso entre series</small></span>
             </button>
-            <button type="button" (click)="goToNotes()">
+            <button
+              type="button"
+              [disabled]="notesNavigating()"
+              [attr.aria-busy]="notesNavigating()"
+              (click)="goToNotes()"
+            >
               <span aria-hidden="true">✎</span>
               <span><strong>Notas</strong><small>Indicaciones guardadas</small></span>
             </button>
@@ -103,7 +121,9 @@
         @if (remote.error()) {
           <p role="alert" class="notice">{{ remote.error() }}</p>
         }
-        <router-outlet />
+        <div class="route-content route-pages" appRouteMotion #routeMotion="routeMotion">
+          <router-outlet (activate)="routeMotion.activate()" />
+        </div>
         <footer>REPTRX <span>Track. Progress. Evolve.</span></footer>
       </main>
     </div>

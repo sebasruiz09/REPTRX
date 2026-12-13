@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Metric, metrics } from '../core/data';
 import { motivationForDate } from '../core/motivation';
+import { EstimatedRoutineService } from '../core/estimated-routine';
 import { Store } from '../core/store';
 import { calculateWeeklyLoad, mondayOfWeek, shiftWeek } from '../core/weekly-load';
 import { BarChart } from '../shared/bar-chart';
@@ -14,11 +15,13 @@ interface CalendarDay {
   day: number;
   date: string;
   sunday: boolean;
+  missed: boolean;
   workouts: ReturnType<Store['workouts']>;
 }
 
-const monthStart = (date: Date) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
+const monthStart = (date: Date) => new Date(Date.UTC(date.getFullYear(), date.getMonth(), 1));
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const localIsoDate = (date: Date) => isoDate(new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())));
 
 @Component({
   imports: [BarChart, Chart, RouterLink, DatePipe, DecimalPipe, Selector],
@@ -191,6 +194,7 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
       </div>
       <div class="calendar-legend">
         <span><i>🏋</i> Entrenamiento</span><span><i>♥</i> Domingo de descanso</span>
+        <span><i class="missed-icon" aria-hidden="true">✕</i> No asististe</span>
       </div>
       <div class="calendar-weekdays" aria-hidden="true">
         @for (day of weekDays; track day) { <span>{{ day }}</span> }
@@ -203,6 +207,7 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
               class="calendar-day"
               [class.training-day]="cell.workouts.length"
               [class.rest-day]="cell.sunday && !cell.workouts.length"
+              [class.missed-day]="cell.missed"
               [class.chosen-day]="selectedDate() === cell.date"
               [attr.aria-label]="dayLabel(cell)"
               (click)="selectedDate.set(cell.date)"
@@ -210,6 +215,7 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
               <span>{{ cell.day }}</span>
               @if (cell.workouts.length) { <b aria-hidden="true">🏋</b> }
               @else if (cell.sunday) { <b class="heart" aria-hidden="true">♥</b> }
+              @else if (cell.missed) { <b class="missed-icon" aria-hidden="true">✕</b> }
             </button>
           } @else {
             <span class="calendar-blank"></span>
@@ -225,8 +231,29 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
             }
           } @else if (day.sunday) {
             <p>♥ Día de descanso y recuperación.</p>
+          } @else if (day.missed) {
+            <p class="missed-icon">✕ No asististe: sin entrenamiento registrado ese día.</p>
           } @else {
             <p>Sin entrenamiento registrado.</p>
+          }
+          @if (!day.workouts.length && !day.sunday) {
+            @if (routineEstimate(); as estimate) {
+              @if (estimate.kind === 'routine') {
+                <div class="routine-suggestion">
+                  <p>Rutina sugerida: <strong>{{ estimate.title }}</strong></p>
+                  @if (estimate.sampleSize === 1) {
+                    <small>Estimación inicial basada en tu sesión registrada.</small>
+                  } @else {
+                    <small>Estimación según tu historial de entrenamiento.</small>
+                  }
+                  @if (estimate.shifted) {
+                    <small>La rutina pendiente se recorre al siguiente día y ajusta las siguientes.</small>
+                  }
+                </div>
+              } @else if (estimate.kind === 'insufficient-history') {
+                <p class="muted">No hay sesiones con nombre o ejercicios para identificar una rutina.</p>
+              }
+            }
           }
         </div>
       }
@@ -236,6 +263,7 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 })
 export class Dashboard {
   readonly store = inject(Store);
+  private readonly estimatedRoutine = inject(EstimatedRoutineService);
   readonly motivation = motivationForDate(new Date());
   readonly imageFailed = signal(false);
   readonly bodyMetrics = metrics.filter((item) => item.key !== 'weight_kg');
@@ -276,7 +304,8 @@ export class Dashboard {
   });
   readonly currentMonth = monthStart(new Date());
   readonly calendarMonth = signal(this.currentMonth);
-  readonly selectedDate = signal(isoDate(new Date()));
+  readonly today = localIsoDate(new Date());
+  readonly selectedDate = signal(this.today);
   readonly weekDays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
   readonly weightRows = computed(() => this.store.measurements().filter((row) => row.weight_kg !== undefined));
   readonly chronologicalWeights = computed(() => this.weightRows().slice().reverse());
@@ -306,16 +335,22 @@ export class Dashboard {
     for (let day = 1; day <= daysInMonth; day++) {
       const dateObject = new Date(Date.UTC(year, monthIndex, day));
       const date = isoDate(dateObject);
+      const sunday = dateObject.getUTCDay() === 0;
+      const workouts = this.store.workouts().filter((workout) => workout.performed_at === date);
       cells.push({
         day,
         date,
-        sunday: dateObject.getUTCDay() === 0,
-        workouts: this.store.workouts().filter((workout) => workout.performed_at === date),
+        sunday,
+        missed: date < this.today && !sunday && workouts.length === 0,
+        workouts,
       });
     }
     return cells;
   });
   readonly selectedDay = computed(() => this.calendarDays().find((cell) => cell?.date === this.selectedDate()) ?? null);
+  readonly routineEstimate = computed(() =>
+    this.estimatedRoutine.estimate(this.store.workouts(), this.selectedDate(), this.today),
+  );
 
   changeMetric(value: string) {
     this.selectedMetric.set(value as Metric);
@@ -345,6 +380,7 @@ export class Dashboard {
   dayLabel(day: CalendarDay) {
     if (day.workouts.length) return `${day.date}: ${day.workouts.length} entrenamiento`;
     if (day.sunday) return `${day.date}: descanso`;
+    if (day.missed) return `${day.date}: no asististe, sin entrenamiento registrado`;
     return `${day.date}: sin entrenamiento`;
   }
   private moveMonth(offset: number) {

@@ -87,7 +87,7 @@ export function loadBaseLabel(value?: string) {
           }
 
           @if (mapSession() === view.session.id) {
-            <section class="workout-muscle-map" aria-label="Músculos trabajados en esta sesión">
+            <section class="workout-muscle-map" aria-label="Músculos trabajados en esta sesión" animate.enter="panel-enter" animate.leave="panel-leave">
               <div class="workout-map-heading">
                 <div>
                   <p class="eyebrow">MÚSCULOS TRABAJADOS</p>
@@ -151,7 +151,7 @@ export function loadBaseLabel(value?: string) {
                 </div>
 
                 @if (expanded() === detailKey(view.session.id, exercise.key)) {
-                  <div class="exercise-detail">
+                  <div class="exercise-detail" animate.enter="panel-enter" animate.leave="panel-leave">
                     <div class="table-scroll">
                       <table>
                         <caption class="sr-only">
@@ -235,7 +235,7 @@ export function loadBaseLabel(value?: string) {
                   </button>
                 </div>
                 @if (expanded() === detailKey(view.session.id, 'cardio')) {
-                  <div class="exercise-detail cardio-detail">
+                  <div class="exercise-detail cardio-detail" animate.enter="panel-enter" animate.leave="panel-leave">
                     @for (entry of view.session.cardio_entries; track entry.id) {
                       <p>
                         <strong>{{ entry.activity }}</strong>
@@ -270,7 +270,7 @@ export function loadBaseLabel(value?: string) {
     }
 
     @if (activeNote(); as note) {
-      <div class="note-modal-overlay" (click)="closeNote()">
+      <div class="note-modal-overlay" animate.enter="backdrop-enter" animate.leave="backdrop-leave" (click)="closeNote()">
         <section
           class="note-modal"
           role="dialog"

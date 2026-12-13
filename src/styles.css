@@ -12,6 +12,100 @@
   --muted: #9c9aa9;
   --accent: #b79aff;
   --line: #292832;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Page animations stay in the workspace, below the persistent navigation. */
+.route-content {
+  position: relative;
+  --route-direction: 0;
+  --route-distance: clamp(64px, 25vw, 180px);
+}
+.route-content > :not(router-outlet) {
+  display: block;
+}
+.route-pages > :not(router-outlet):not(.route-outgoing) {
+  animation: route-in 420ms var(--motion-ease) backwards;
+}
+.route-content.route-outgoing {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: route-out 340ms var(--motion-ease) both;
+}
+.route-outgoing * {
+  animation: none !important;
+  transition: none !important;
+}
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--route-direction) * var(--route-distance)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes route-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--route-direction) * var(--route-distance) * -1));
+  }
+}
+.panel-enter {
+  animation: content-in 180ms var(--motion-ease) both;
+}
+.panel-leave {
+  pointer-events: none;
+  animation: content-out 120ms ease-out both;
+}
+.backdrop-enter {
+  animation: content-in 220ms ease-out both;
+}
+.backdrop-leave {
+  pointer-events: none;
+  animation: content-out 180ms ease-out both;
+}
+.drawer-enter {
+  animation: utilities-enter 280ms var(--motion-ease) both;
+}
+.drawer-leave {
+  pointer-events: none;
+  animation: utilities-enter 220ms var(--motion-ease) reverse both;
+}
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+@keyframes content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes content-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 * {
   box-sizing: border-box;
@@ -682,6 +776,7 @@ small {
   min-height: 100vh;
 }
 .sidebar {
+  z-index: 10;
   width: 236px;
   position: fixed;
   inset: 0 auto 0 0;
@@ -778,6 +873,7 @@ small {
   margin: 10px 0 0;
 }
 .workspace {
+  overflow-x: clip;
   margin-left: 236px;
   width: calc(100% - 236px);
 }
@@ -845,7 +941,6 @@ small {
   background: #101016;
   border-right: 1px solid #41354d;
   box-shadow: 24px 0 70px #0009;
-  animation: utilities-enter 180ms ease-out;
 }
 .utilities-drawer-heading {
   display: flex;
@@ -1231,7 +1326,7 @@ main {
 }
 .weekly-volume-total small {
   color: #b997e7;
-  font-size: .42em;
+  font-size: 0.42em;
   letter-spacing: 0;
 }
 .weekly-volume-total > span {
@@ -1283,6 +1378,7 @@ main {
 .calendar-heading,
 .calendar-navigation,
 .calendar-legend {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
 }
@@ -1348,6 +1444,15 @@ main {
   border-color: #553541;
   background: #21161c;
 }
+.calendar-day.missed-day {
+  border-color: #9c454e;
+  background: #351b23;
+  color: #ffb4bd;
+}
+.missed-icon {
+  color: #ff8b9b;
+  font-style: normal;
+}
 .calendar-day .heart {
   color: #df7896;
 }
@@ -1364,6 +1469,25 @@ main {
 }
 .calendar-detail p {
   margin: 8px 0 0;
+}
+.routine-suggestion {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: #231c30;
+}
+.routine-suggestion p {
+  margin-top: 0;
+}
+.routine-suggestion strong {
+  color: #d7c0ff;
+}
+.routine-suggestion small {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 .card-heading {
   display: flex;
@@ -1448,12 +1572,16 @@ main {
 }
 .workout-group.focused-session {
   border-color: #77599a;
-  box-shadow: 0 0 0 1px #ad89fa45, 0 18px 50px #08060e80;
+  box-shadow:
+    0 0 0 1px #ad89fa45,
+    0 18px 50px #08060e80;
   animation: focused-session-glow 900ms ease-out;
 }
 @keyframes focused-session-glow {
   from {
-    box-shadow: 0 0 0 4px #ad89fa80, 0 18px 65px #7f55b54d;
+    box-shadow:
+      0 0 0 4px #ad89fa80,
+      0 18px 65px #7f55b54d;
   }
 }
 .measure-grid {
@@ -2408,6 +2536,20 @@ footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   .auth-loading-visual i,
   .auth-loading-visual strong,
   .auth-loading-track span,

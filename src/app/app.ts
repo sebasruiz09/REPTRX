@@ -6,9 +6,10 @@ import { SupabaseAuth } from './core/supabase';
 import { SupabaseData } from './core/supabase-data';
 import { Account } from './features/account';
 import { RestTimer } from './shared/rest-timer';
+import { RouteMotion } from './shared/route-motion';
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, Selector, Account, RestTimer],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, Selector, Account, RestTimer, RouteMotion],
   templateUrl: './app.html',
 })
 export class App {
@@ -17,6 +18,7 @@ export class App {
   readonly remote = inject(SupabaseData);
   readonly utilitiesOpen = signal(false);
   readonly utilitiesMenuOpen = signal(false);
+  readonly notesNavigating = signal(false);
   private readonly router = inject(Router);
   readonly hasAccess = computed(
     () => Boolean(this.auth.user()) && this.store.data().profiles.length > 0,
@@ -71,10 +73,19 @@ export class App {
     this.utilitiesOpen.set(true);
   }
 
-  goToNotes() {
-    this.utilitiesMenuOpen.set(false);
-    this.utilitiesOpen.set(false);
-    void this.router.navigateByUrl('/notes');
+  async goToNotes() {
+    if (this.notesNavigating()) return;
+    this.notesNavigating.set(true);
+    try {
+      const navigated = await this.router.navigateByUrl('/notes');
+      // Keep the current tools visible while the lazy route loads.
+      if (navigated || this.router.url === '/notes') {
+        this.utilitiesMenuOpen.set(false);
+        this.utilitiesOpen.set(false);
+      }
+    } finally {
+      this.notesNavigating.set(false);
+    }
   }
 
   closeUtilities() {
